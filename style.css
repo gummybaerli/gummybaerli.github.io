@@ -15,7 +15,8 @@
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%}
+html.sanft{scroll-behavior:smooth} /* Klasse setzt seite.js erst nach dem Laden, sonst landen Sprünge mit #… in Safari daneben */
 html.lock{overflow:hidden}
 body{font-family:var(--font);color:var(--text);background:var(--bg-solid);min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;position:relative}
 img{display:block;max-width:100%}
@@ -218,7 +219,7 @@ h2{font-size:clamp(28px,4.4vw,40px);font-weight:700;letter-spacing:-.025em;line-
   .g-sq{grid-column:span 6}
 }
 
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){html,html.sanft{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 
 
 
@@ -629,7 +630,7 @@ html.js .tz.rv.in .tz-win li:nth-child(4){transition-delay:.71s}
 @media (hover:hover){.mcard:hover{background:var(--card-hover)}}
 .mcard .lbl{display:flex;align-items:center;gap:6px}
 .mcard .lbl svg{width:14px;height:14px;opacity:.8}
-.mcard .mail{font-size:clamp(14px,3.9vw,18px);word-break:normal;overflow-wrap:anywhere}
+.mcard .mail{font-size:clamp(13px,3.5vw,18px);word-break:normal;overflow-wrap:normal} /* Mail-Adressen brechen höchstens vor dem @ um (WebKit, 390 px: vorher „…gummybaerli.c|om“, 14.12.2026) */
 .mcard.ok{border-color:rgba(52,199,89,.6);background:rgba(52,199,89,.14)}
 .mcard.ok .lbl{color:#7ee2a0}
 /* Überschrift über den Affiliate-Links */
@@ -799,7 +800,7 @@ button.tz-l{width:100%;font:inherit;font-weight:600;text-align:left;cursor:point
 .yt-feat+.yt-more{margin-top:18px}
 /* Galerie: Teile eines Albums zum Auf- und Einklappen */
 .gsecs{display:grid;gap:10px}
-.gsec{max-width:none;margin:0;scroll-margin-top:12px}
+.gsec{max-width:none;margin:0;scroll-margin-top:64px} /* unter dem X zum Schließen (endet bei 52px) */
 .gsec>.folder-head{max-width:none;margin:0}
 .gsec-head .row{min-height:74px;padding:10px 16px 10px 10px}
 .gsec-th{flex:none;width:54px;height:54px;border-radius:13px;overflow:hidden;background:#1c1c1f;box-shadow:var(--ic-shadow)}
@@ -925,6 +926,7 @@ button.erf-head{width:100%;background:linear-gradient(90deg,rgba(255,196,77,.13)
 @media (min-width:800px){.lp-sec .ang-tipp,.lp-sec .ang-hinweis{max-width:760px}}
 /* Über mich: PRs, Wettkämpfe und Mein Weg als Karten zum Auf- und Einklappen (Sofia, 14.12.2026) */
 .ue-klapp{display:grid;gap:12px}
+#wettkampf-archiv>.folder+.folder{margin-top:12px} /* Jahresordner mit demselben Abstand wie die Karten */
 .ue-klapp>.ue-fold{width:100%}
 .ue-fold{scroll-margin-top:76px}
 .ue-fold>.folder-body{margin-top:18px}
@@ -933,3 +935,37 @@ button.erf-head{width:100%;background:linear-gradient(90deg,rgba(255,196,77,.13)
 .folder.open .tl-c:not([open]) .fchev{transform:none}
 /* Angebote ohne Beschreibung lassen sich nicht aufklappen */
 .ang-fix .ang-head{cursor:default}
+
+/* AGB, Widerruf und Kündigung (15.12.2026) */
+.legal{flex-wrap:wrap;gap:10px 20px}
+.doc h3{font-size:18px;margin:22px 0 8px}
+.doc ul,.doc ol{margin:0 0 16px;padding-left:22px}
+.doc li{margin:0 0 8px}
+.doc .kf{margin:22px 0 30px;max-width:none}
+.doc .kf p{margin:0}
+.kf select{width:100%;padding:13px 16px;border-radius:16px;border:1px solid var(--card-border);background:#1b1b20;color:var(--text);font:inherit;font-size:16px;color-scheme:dark}
+.kf select:focus{outline:2px solid rgba(255,255,255,.55);outline-offset:2px}
+.kf input[type=date]{min-height:51px;-webkit-appearance:none;appearance:none;color-scheme:dark}
+.vf-1,.vf-2{display:grid;gap:12px}
+.vf-1[hidden],.vf-2[hidden],.vf [hidden]{display:none}
+.vf-kopf{font-size:18px;font-weight:600;outline:0}
+.vf-liste{display:grid;gap:10px;margin:0}
+.vf-liste dt{font-size:13px;color:var(--muted)}
+.vf-liste dd{margin:-8px 0 0;font-weight:600;overflow-wrap:anywhere}
+.vf-falle{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* Fragebogen und Kaufen-Knöpfe (15.12.2026) */
+.fb-rest,.fb-teil{display:grid;gap:12px}
+.fb [hidden]{display:none}
+.doc .kf .fb-h,.fb-h{margin:0 4px 8px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.fb textarea{min-height:0}
+.fb-start{margin:0;padding:0;border:0;display:grid;gap:8px;min-width:0}
+.fb-start legend{padding:0;margin:0 0 6px 4px;font-size:14px;font-weight:600;color:var(--muted-strong)}
+.fb-c{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:16px;border:1px solid var(--card-border);background:rgba(255,255,255,.05);font-size:14.5px;line-height:1.45;cursor:pointer}
+.kf .fb-c input{flex:none;width:22px;height:22px;margin:1px 0 0;padding:0;accent-color:#ff4d5e;color-scheme:dark}
+.fb-c b{font-weight:700}
+.ang-buy{display:grid;gap:8px;margin:2px 0 10px}
+.ang-buy .btn{width:100%;margin:0;padding:13px 16px;font-size:15px;text-align:center;justify-content:center}
+.ang-buy small{font-size:12.5px;line-height:1.45;color:var(--muted)}
+.ang-buy small a{color:var(--muted-strong);text-decoration:underline;text-underline-offset:2px}
+.angebote .ang-n{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+@media (max-width:359px){.ang-head{gap:8px;padding:10px}.ang-body{padding-left:14px}}

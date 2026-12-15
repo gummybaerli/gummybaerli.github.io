@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verträge hier kündigen | gummybaerli</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#160a0d">
+<link rel="icon" type="image/png" sizes="32x32" href="logo-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=65a9fd6736">
+</head>
+<body>
+<div class="bg bg-kurz" aria-hidden="true"></div>
+<header class="doc-top"><a class="foot-brand" href="./"><img src="logo-64.png" alt="" width="32" height="32">gummybaerli</a></header>
+<main class="doc">
+<a class="back" href="./">← Zur Startseite</a>
+    <h1>Verträge hier kündigen</h1>
+
+    <p>Hier kannst du dein 1:1-Coaching kündigen. Es endet am letzten Tag des laufenden 4-Wochen-Zeitraums, frühestens nach den ersten 12 Wochen. Technik-Analyse, Trainingsplan und Plananpassung musst du nicht kündigen, die bezahlst du nur einmal.</p>
+    <form class="kf vf" id="kuf" action="https://script.google.com/macros/s/AKfycbye6Pb-k0kWbZ5zz_89UyJyVmKGDJgJ-iqMzgTkaKq1e561AbGGSBgPiZR0GUaMAK2V6A/exec" method="post" novalidate>
+      <input type="hidden" name="art" value="kuendigung">
+      <div class="vf-1">
+        <input type="hidden" name="vertrag" value="1:1-Coaching"><div class="kf-f"><label for="kuf-wann">Wann soll der Vertrag enden?</label><select id="kuf-wann" name="wann" required><option>Zum nächstmöglichen Zeitpunkt</option><option>Sofort, aus wichtigem Grund</option></select></div><div class="kf-f" data-grund hidden><label for="kuf-grund">Wichtiger Grund</label><textarea id="kuf-grund" name="grund" rows="3" maxlength="1000"></textarea></div><div class="kf-f"><label for="kuf-name">Name</label><input id="kuf-name" name="name" type="text" autocomplete="name" maxlength="120" required></div><div class="kf-f"><label for="kuf-mail">E-Mail-Adresse, mit der du gebucht hast</label><input id="kuf-mail" name="mail" type="email" inputmode="email" autocomplete="email" maxlength="200" required></div>
+        <div class="vf-falle" aria-hidden="true"><label>Webseite<input name="webseite" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn btn-main" type="button" data-weiter>Weiter</button>
+      </div>
+      <div class="vf-2" hidden>
+        <p class="vf-kopf" tabindex="-1">Stimmt das so?</p>
+        <dl class="vf-liste"></dl>
+        <button class="btn btn-main" type="submit">Jetzt kündigen</button>
+        <button class="btn btn-sec" type="button" data-zurueck>Noch etwas ändern</button>
+      </div>
+      <p class="kf-err" role="alert" hidden>Bitte füll alle Pflichtfelder aus und gib eine gültige E-Mail-Adresse ein.</p>
+      <p class="kf-fail" role="alert" hidden>Das hat nicht geklappt. Schreib mir bitte eine E-Mail an <a href="mailto:sofia@gummybaerli.com">sofia@gummybaerli.com</a>, das gilt genauso.</p>
+      <p class="kf-ok" role="status" hidden>Deine Kündigung ist eingegangen. Die Bestätigung ist per E-Mail unterwegs.</p>
+      <p class="kf-note">Was mit deinen Daten passiert, steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+    </form>
+    <p>Deine Bestellung ist noch keine 14 Tage her? Dann kannst du den <a href="widerruf.html">Vertrag widerrufen</a>.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="foot-brand" href="./"><img src="logo-64.png" alt="" width="32" height="32">gummybaerli</a>
+    <div class="legal"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="widerruf.html">Vertrag widerrufen</a><a href="kuendigen.html">Verträge hier kündigen</a></div>
+    <div>© 2026 Sofía Fallend</div>
+  </div>
+</footer>
+<script src="vertrag.js?v=170697ac31"></script>
+</body>
+</html>

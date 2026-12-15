@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fragebogen | gummybaerli</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#160a0d">
+<link rel="icon" type="image/png" sizes="32x32" href="logo-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=65a9fd6736">
+</head>
+<body>
+<div class="bg bg-kurz" aria-hidden="true"></div>
+<header class="doc-top"><a class="foot-brand" href="./"><img src="logo-64.png" alt="" width="32" height="32">gummybaerli</a></header>
+<main class="doc">
+<a class="back" href="./">← Zur Startseite</a>
+    <h1>Dein Fragebogen</h1>
+
+    <p data-danke hidden><strong>Danke, deine Zahlung ist durchgegangen!</strong> Jetzt brauche ich noch ein paar Angaben von dir.</p>
+    <p>Füll bitte diesen Fragebogen aus. Sobald er bei mir ist, bekommst du eine E-Mail mit den AGB und allen Infos zum Widerruf.</p>
+    <form class="kf fb" id="fb" action="https://script.google.com/macros/s/AKfycbye6Pb-k0kWbZ5zz_89UyJyVmKGDJgJ-iqMzgTkaKq1e561AbGGSBgPiZR0GUaMAK2V6A/exec" method="post" novalidate>
+      <input type="hidden" name="art" value="fragebogen">
+      <input type="hidden" name="bestellung" value="">
+      <div class="kf-f" data-wahl><label for="fb-angebot">Was hast du gebucht?</label><select id="fb-angebot" name="angebot" required><option value="">Bitte auswählen</option><option value="technik-1">Technik-Analyse, 1 Übung</option><option value="technik-3">Technik-Analyse, alle 3 Übungen</option><option value="plan">Individualisierter Trainingsplan</option><option value="anpassung">Plananpassung</option></select></div>
+      <div class="fb-rest" hidden>
+      <div class="kf-f"><label for="fb-name">Name</label><input id="fb-name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
+      <div class="kf-f"><label for="fb-mail">E-Mail-Adresse, mit der du bezahlt hast</label><input id="fb-mail" name="mail" type="email" inputmode="email" autocomplete="email" maxlength="200" required></div>
+      <div class="kf-f"><label for="fb-alter">Wie alt bist du?</label><input id="fb-alter" name="alter" type="number" inputmode="numeric" min="10" max="99" required></div>
+      <p class="fb-h" data-u18 hidden>Du bist unter 18, deshalb brauche ich die Zustimmung deiner Eltern, bevor ich anfange. Ich melde mich dazu per E-Mail bei dir.</p>
+      <div class="fb-teil" data-fuer="technik-1 technik-3" hidden><div class="kf-f"><label for="fb-videos">Link zu deinen Videos</label><p class="fb-h" id="fb-videos-h">Lade pro Übung 4 Videos hoch: von vorne, von der Seite, diagonal von vorne und diagonal von hinten. Das geht zum Beispiel mit Google Drive, iCloud oder Dropbox. Stell den Link so ein, dass ich die Videos ohne Anmeldung ansehen kann.</p><textarea id="fb-videos" name="videos" rows="3" maxlength="2000" aria-describedby="fb-videos-h" required></textarea></div><div class="kf-f"><label for="fb-gewicht">Gewicht und Wiederholungen in den Videos (freiwillig)</label><textarea id="fb-gewicht" name="gewicht" rows="2" maxlength="2000"></textarea></div><div class="kf-f"><label for="fb-achten">Worauf soll ich besonders achten? (freiwillig)</label><textarea id="fb-achten" name="achten" rows="3" maxlength="2000"></textarea></div></div>
+      <div class="fb-teil" data-fuer="plan" hidden><div class="kf-f"><label for="fb-koerpergewicht">Körpergewicht</label><input id="fb-koerpergewicht" name="koerpergewicht" type="text" inputmode="decimal" maxlength="40" placeholder="zum Beispiel 60 kg" required></div><div class="kf-f"><label for="fb-erfahrung">Wie lange trainierst du schon?</label><input id="fb-erfahrung" name="erfahrung" type="text" maxlength="200" required></div></div>
+      <div class="fb-teil" data-fuer="plan anpassung" hidden><div class="kf-f"><label for="fb-kniebeuge">Bestwert Kniebeuge</label><input id="fb-kniebeuge" name="kniebeuge" type="text" inputmode="decimal" maxlength="40" placeholder="zum Beispiel 100 kg" required></div><div class="kf-f"><label for="fb-bankdruecken">Bestwert Bankdrücken</label><input id="fb-bankdruecken" name="bankdruecken" type="text" inputmode="decimal" maxlength="40" placeholder="zum Beispiel 100 kg" required></div><div class="kf-f"><label for="fb-kreuzheben">Bestwert Kreuzheben</label><input id="fb-kreuzheben" name="kreuzheben" type="text" inputmode="decimal" maxlength="40" placeholder="zum Beispiel 100 kg" required></div></div>
+      <div class="fb-teil" data-fuer="plan" hidden><div class="kf-f"><label for="fb-tage">Wie viele Tage pro Woche willst du trainieren?</label><input id="fb-tage" name="tage" type="text" maxlength="200" required></div><div class="kf-f"><label for="fb-zeit">Wie viel Zeit hast du pro Training?</label><input id="fb-zeit" name="zeit" type="text" maxlength="200" required></div><div class="kf-f"><label for="fb-gym">Welche Ausstattung hat dein Gym?</label><textarea id="fb-gym" name="gym" rows="2" maxlength="2000" required></textarea></div><div class="kf-f"><label for="fb-ziel">Was ist dein Ziel?</label><textarea id="fb-ziel" name="ziel" rows="3" maxlength="2000" required></textarea></div><div class="kf-f"><label for="fb-training">Wie trainierst du im Moment?</label><textarea id="fb-training" name="training" rows="3" maxlength="2000" required></textarea></div><div class="kf-f"><label for="fb-staerken">Was sind deine Stärken und Schwächen?</label><textarea id="fb-staerken" name="staerken" rows="3" maxlength="2000" required></textarea></div><div class="kf-f"><label for="fb-wettkampf">Geplante Wettkämpfe (freiwillig)</label><textarea id="fb-wettkampf" name="wettkampf" rows="2" maxlength="2000"></textarea></div><div class="kf-f"><label for="fb-alltag">Dein Job und dein Alltag (freiwillig)</label><textarea id="fb-alltag" name="alltag" rows="2" maxlength="2000"></textarea></div><div class="kf-f"><label for="fb-schlaf">Schlaf und Stress (freiwillig)</label><textarea id="fb-schlaf" name="schlaf" rows="2" maxlength="2000"></textarea></div></div>
+      <div class="fb-teil" data-fuer="anpassung" hidden><div class="kf-f"><label for="fb-aendern">Was soll sich am Plan ändern?</label><textarea id="fb-aendern" name="aendern" rows="3" maxlength="2000" required></textarea></div><div class="kf-f"><label for="fb-gut">Was lief mit dem Plan gut?</label><textarea id="fb-gut" name="gut" rows="3" maxlength="2000" required></textarea></div></div>
+      <div class="fb-teil" data-fuer="plan anpassung" hidden><div class="kf-f"><label for="fb-gesundheit">Verletzungen oder Schmerzen (freiwillig)</label><p class="fb-h" id="fb-gesundheit-h">Trag hier nur etwas ein, wenn ich es für dein Training wissen soll.</p><textarea id="fb-gesundheit" name="gesundheit" rows="3" maxlength="2000" aria-describedby="fb-gesundheit-h"></textarea></div><label class="fb-c" data-einw hidden><input type="checkbox" name="einwilligung" value="ja"><span>Ich willige ein, dass Sofía Fallend meine Angaben zu Verletzungen und Schmerzen nutzt, um mein Training darauf abzustimmen. Das kann ich jederzeit mit einer E-Mail an sofia@gummybaerli.com widerrufen.</span></label></div>
+      <fieldset class="fb-start"><legend>Wann soll ich anfangen?</legend>
+        <label class="fb-c"><input type="radio" name="start" value="sofort" required><span><b>Sofort.</b> Ich verlange ausdrücklich, dass du schon vor Ablauf der Widerrufsfrist von 14 Tagen anfängst. Ich weiß, dass ich nicht mehr widerrufen kann, sobald du alles fertig geliefert hast.</span></label>
+        <label class="fb-c"><input type="radio" name="start" value="spaeter" required><span><b>Erst nach den 14 Tagen</b>, wenn die Widerrufsfrist vorbei ist.</span></label>
+      </fieldset>
+      <div class="vf-falle" aria-hidden="true"><label>Webseite<input name="webseite" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn-main" type="submit">Fragebogen abschicken</button>
+      </div>
+      <p class="kf-err" role="alert" hidden></p>
+      <p class="kf-fail" role="alert" hidden>Das hat nicht geklappt. Versuch es bitte noch einmal oder schreib mir eine E-Mail an <a href="mailto:sofia@gummybaerli.com">sofia@gummybaerli.com</a>.</p>
+      <p class="kf-ok" role="status" hidden>Dein Fragebogen ist angekommen! Schau in dein Postfach, dort liegt gleich eine E-Mail von mir.</p>
+      <p class="kf-note">Was mit deinen Daten passiert, steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+    </form>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="foot-brand" href="./"><img src="logo-64.png" alt="" width="32" height="32">gummybaerli</a>
+    <div class="legal"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="widerruf.html">Vertrag widerrufen</a><a href="kuendigen.html">Verträge hier kündigen</a></div>
+    <div>© 2026 Sofía Fallend</div>
+  </div>
+</footer>
+<script src="fragebogen.js?v=b186e6bb7e"></script>
+</body>
+</html>

@@ -68,8 +68,11 @@ const auf=f=>{const h=f.querySelector(':scope>.folder-head');if(h&&h.getAttribut
 const kette=[];let a=el.classList.contains('folder')?el:el.closest('.folder');while(a){kette.unshift(a);a=a.parentElement?a.parentElement.closest('.folder'):null;}
 window.ankerLauf=Date.now();kette.forEach(auf);if(!el.classList.contains('folder')){const fs=el.querySelectorAll('.folder');if(fs.length===1&&!fs[0].hasAttribute('data-kein-anker'))auf(fs[0]);else{const z=el.querySelector('.folder[data-anker-auf]');if(z)auf(z);}}
 const dt=el.matches('details')?el:(el.closest('details')||(el.matches('li')?el.querySelector(':scope>details'):null));if(dt)dt.open=true;
-setTimeout(()=>{const r=document.documentElement,b=r.style.scrollBehavior;if(!ev)r.style.scrollBehavior='auto';el.scrollIntoView({block:'start'});if(!ev)r.style.scrollBehavior=b;},80);}
+setTimeout(()=>{const r=document.documentElement,b=r.style.scrollBehavior;for(let x=el;x;x=x.parentElement)x.classList.remove('rv'); // ohne Einblenden, sonst verschiebt es das Ziel um 26px
+if(!ev)r.style.scrollBehavior='auto';el.scrollIntoView({block:'start'});if(!ev)r.style.scrollBehavior=b;},80);}
 addEventListener('hashchange',zuAnker);if(location.hash)setTimeout(zuAnker,60);
+// Weiches Scrollen erst nach dem Laden: Safari startet beim Öffnen mit #… sonst selbst einen weichen Sprung, in den zuAnker mitten hineinspringt (15.12.2026)
+addEventListener('load',()=>setTimeout(()=>H.classList.add('sanft'),600));
 // Sprungmarken auf derselben Seite ersetzen den Eintrag im Verlauf, damit „Zurück“ gleich zur vorigen Seite führt
 document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
 const a=e.target.closest('a[href^="#"]');if(!a||a.closest('.sheet,.layer'))return;const h=a.getAttribute('href');if(h.length<2)return;
