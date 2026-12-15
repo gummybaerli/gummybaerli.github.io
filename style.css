@@ -1005,7 +1005,7 @@ button.erf-head{width:100%;background:linear-gradient(90deg,rgba(255,196,77,.13)
 .sheet-scroll{padding-top:64px}
 .sheet-inner>.sh-head:first-child{margin-top:-38px;padding:0 42px}
 @media (min-width:640px){.sheet{top:5%;height:auto;max-height:90%}.sheet-scroll{flex:1 1 auto}} /* % statt vh: am Tablet ragt es sonst unter die Browserleiste */
-:where(.folder,details){scroll-margin-top:72px}
+:where(.folder,details,.reiter){scroll-margin-top:72px}
 /* Tablets: Startfoto über die ganze Breite statt als Kasten mit harten Kanten, am iPad mehr Platz über dem Text (15.12.2026) */
 @media (min-width:561px) and (max-width:1211px){.hero{margin:0 calc(50% - 50vw)}}
 @media (min-width:561px) and (max-width:799px){.hero-img,.hero::before{height:440px}.hero-img{object-position:50% 45%}}
@@ -1018,3 +1018,30 @@ button.erf-head{width:100%;background:linear-gradient(90deg,rgba(255,196,77,.13)
 /* Schmale Android-Handys (Galaxy S): beide Knöpfe nebeneinander, Überschriften ohne einzelnes Wort in der 2. Zeile (15.12.2026) */
 @media (max-width:379px){.hero-ctas{gap:8px;flex-wrap:nowrap}.hero-ctas .btn{padding:14px 15px;font-size:15px;white-space:nowrap}}
 h1,h2,h3{text-wrap:balance}
+
+/* Wettkämpfe in Zahlen (Sofia, 15.12.2026) */
+.wk-zahlen{grid-template-columns:repeat(3,1fr);max-width:560px;margin:0 auto 22px}
+.wk-zahlen .pr{padding:16px 6px;display:flex;flex-direction:column;align-items:center}
+.wk-zahlen .pr b{font-size:clamp(26px,7.6vw,34px);line-height:1.15}
+.wk-zahlen .pr small{margin-top:4px;line-height:1.3}
+.wk-zahlen>.pr{min-width:0}
+@media (max-width:359px){.wk-zahlen{gap:6px}.wk-zahlen .pr{padding:14px 3px}.wk-zahlen .pr small{font-size:11px}}
+/* Sehr schmale Handys: PRs 2 mal 2, Fenster-Überschrift frei vom X */
+@media (max-width:359px){.prs:not(.wk-zahlen){grid-template-columns:repeat(2,1fr)}.prs:not(.wk-zahlen) .pr b{font-size:18px}.sh-head .sh-title{font-size:20px}}
+
+/* Grafik-Durchgang (Sofia, 15.12.2026) */
+.nb{white-space:nowrap}
+
+.pstack .cnt,.vcover .cnt{background:#17171a;border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:none;backdrop-filter:none}
+.pstack .cnt{z-index:6}
+.angebote .ang-n{hyphens:manual;-webkit-hyphens:manual}
+.tz .res-body>p+.tz-links{margin-top:12px}
+.tz .res-body>p.ang-lbl{margin:18px 0 8px}
+.tz-termin .book{margin-top:16px}
+.tz .res-body>p+.btn,.tz .res-body>p+.eb-fold{margin-top:14px}
+@media (min-width:640px) and (max-width:1023px){.home .mail{font-size:15px}}
+/* Tablets bekommen dasselbe Menü wie das Handy */
+@media (min-width:800px) and (max-width:1211px){.burger{display:flex}}
+@media (min-width:1212px) and (pointer:coarse){.burger{display:flex}}
+/* Unter 360 Pixeln dürfen lange Wörter wieder getrennt werden, sonst ragt die Seite raus */
+@media (max-width:359px){.nb{white-space:normal}.angebote .ang-n{hyphens:auto;-webkit-hyphens:auto}}

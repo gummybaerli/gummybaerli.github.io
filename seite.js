@@ -65,7 +65,7 @@ if(r&&r.origin===location.origin&&history.length>1){e.preventDefault();history.b
 // Sprungmarken: zugeklappte Ordner an der Zielstelle aufklappen; währenddessen rückt kein aufgeklappter Ordner ins Bild, sondern das Ziel
 document.querySelectorAll('.reiter').forEach(r=>{const t=[...r.querySelectorAll('[role=tab]')],fe=t.map(b=>document.getElementById(b.getAttribute('aria-controls')));
 const zeig=(i,fokus)=>{t.forEach((b,k)=>{const an=k===i;b.setAttribute('aria-selected',an?'true':'false');b.tabIndex=an?0:-1;fe[k].hidden=!an;if(!an)fe[k].querySelectorAll('video').forEach(v=>v.pause());});if(fokus)t[i].focus();};
-t.forEach((b,i)=>{b.addEventListener('click',()=>zeig(i));b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();zeig((i+d+t.length)%t.length,true);}});});
+t.forEach((b,i)=>{b.addEventListener('click',()=>{zeig(i);if(mobil())nachOben(r);});b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();zeig((i+d+t.length)%t.length,true);}});});
 r.zeigFeld=el=>{const i=fe.findIndex(x=>x.contains(el));if(i>=0)zeig(i);};});
 function zuAnker(ev){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;const el=document.getElementById(id);if(!el)return;
 const rt=el.closest('.reiter');if(rt&&rt.zeigFeld)rt.zeigFeld(el);
@@ -99,7 +99,7 @@ h.addEventListener('click',()=>{if(h.getAttribute('aria-expanded')!=='true')retu
 const vonHand=()=>Date.now()-(window.ankerLauf||0)>600,mobil=()=>innerWidth<1100||matchMedia('(pointer:coarse)').matches,nachOben=(el,b)=>requestAnimationFrame(()=>el.scrollIntoView({block:b||'start',behavior:reduce?'auto':'smooth'}));
 document.querySelectorAll('.folder').forEach(f=>{const h=f.querySelector(':scope>.folder-head'),liste=f.matches('.gn-list>.folder,.gsecs>.folder');
 h.addEventListener('click',()=>{if(h.getAttribute('aria-expanded')==='true'&&vonHand()&&(liste||mobil()))nachOben(f);});});
-document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&vonHand()&&mobil()&&d.getBoundingClientRect().bottom>innerHeight-20)nachOben(d);}));
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&vonHand()&&mobil())nachOben(d);}));
 // Galerie: Teile eines Albums (Sofia, 13.12.2026 abends); beim Zuklappen halten die Clips an, beim Schließen des Fensters klappt alles zu
 document.querySelectorAll('.gsec').forEach(f=>{const b=f.querySelector(':scope>.folder-body'),stop=()=>{if(b.hidden)b.querySelectorAll('video').forEach(v=>v.pause());};
 f.querySelector(':scope>.folder-head').addEventListener('click',stop);f.querySelector(':scope>.folder-body>.folder-close').addEventListener('click',stop);});
