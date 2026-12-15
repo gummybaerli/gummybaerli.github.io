@@ -99,7 +99,7 @@ h.addEventListener('click',()=>{if(h.getAttribute('aria-expanded')!=='true')retu
 const vonHand=()=>Date.now()-(window.ankerLauf||0)>600,mobil=()=>innerWidth<1100||matchMedia('(pointer:coarse)').matches,nachOben=(el,b)=>requestAnimationFrame(()=>el.scrollIntoView({block:b||'start',behavior:reduce?'auto':'smooth'}));
 document.querySelectorAll('.folder').forEach(f=>{const h=f.querySelector(':scope>.folder-head'),liste=f.matches('.gn-list>.folder,.gsecs>.folder');
 h.addEventListener('click',()=>{if(h.getAttribute('aria-expanded')==='true'&&vonHand()&&(liste||mobil()))nachOben(f);});});
-document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&vonHand()&&mobil())nachOben(d);}));
+document.querySelectorAll('details:not(.vtr)').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&vonHand()&&mobil())nachOben(d);}));
 // Galerie: Teile eines Albums (Sofia, 13.12.2026 abends); beim Zuklappen halten die Clips an, beim Schließen des Fensters klappt alles zu
 document.querySelectorAll('.gsec').forEach(f=>{const b=f.querySelector(':scope>.folder-body'),stop=()=>{if(b.hidden)b.querySelectorAll('video').forEach(v=>v.pause());};
 f.querySelector(':scope>.folder-head').addEventListener('click',stop);f.querySelector(':scope>.folder-body>.folder-close').addEventListener('click',stop);});
