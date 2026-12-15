@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="logo-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="logo-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=65a9fd6736">
+<link rel="stylesheet" href="style.css?v=927ef52d56">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -51,26 +51,25 @@
       </div></section><section class="lp-sec" id="newsletter"><h2>Powerlifting Insights</h2><div class="nl-card">
         <span class="soon">coming soon</span>
         <p class="nl-text">Du kannst deine E-Mail-Adresse schon eintragen, aber es werden noch keine Mails rausgeschickt.</p>
-        <form class="nl nl-steps" action="https://docs.google.com/forms/d/e/1FAIpQLSdbCDBsJFQYcW9BuoH2sWmOxtPVciozkfoQnw2YyA1gtUI7lg/formResponse" method="post" novalidate>
+        <form class="nl nl-steps" action="https://script.google.com/macros/s/AKfycbwVQvS1uo-3goNTbRgxR-a_gc1LOuVR1XHlwqWoOi_-YtfDv7E-Y9LVe3qOOVe3B3Xp_w/exec" method="post" novalidate>
+          <input type="hidden" name="wofuer" value="insights"><div class="vf-falle" aria-hidden="true"><label>Webseite<input name="webseite" type="text" tabindex="-1" autocomplete="off"></label></div>
           <div class="nl-step">
             <label class="nl-lbl" for="nl2-mail">E-Mail-Adresse</label>
-            <div class="nl-row"><input id="nl2-mail" name="entry.55866489" type="email" inputmode="email" autocomplete="email" placeholder="Deine E-Mail-Adresse" required><button class="btn btn-main" type="button" data-next>Weiter</button></div>
+            <div class="nl-row"><input id="nl2-mail" name="mail" type="email" inputmode="email" autocomplete="email" placeholder="Deine E-Mail-Adresse" required><button class="btn btn-main" type="submit">Eintragen</button></div>
           </div>
-          <div class="nl-step" hidden>
-            <label class="nl-lbl" for="nl2-name">Name</label>
-            <div class="nl-row"><input id="nl2-name" name="entry.1349743892" type="text" autocomplete="name" placeholder="Dein Name" required><button class="btn btn-main" type="button" data-next>Weiter</button></div>
-            <button class="nl-back" type="button" data-prev>Zurück</button>
-          </div>
-          <div class="nl-step" hidden>
+          <div class="nl-step nl-mehr" hidden>
+            <p class="nl-da" role="status" tabindex="-1"><b>Danke!</b> Trägst du dich zum ersten Mal ein, schau bitte in dein Postfach und bestätige deine E-Mail-Adresse.</p>
+            <p class="nl-da2">Wenn du magst, verrate mir noch deinen Namen und deinen Geburtstag.</p>
+            <label class="nl-lbl" for="nl2-name">Name (freiwillig)</label>
+            <input id="nl2-name" name="name" type="text" autocomplete="name" placeholder="Dein Name">
             <label class="nl-lbl" for="nl2-geb">Geburtstag (freiwillig)</label>
-            <div class="nl-row"><input id="nl2-geb" type="date" autocomplete="bday" min="1920-01-01" max="2026-12-15"><input type="hidden" name="entry.1961763051"><button class="btn btn-main" type="submit">Eintragen</button></div>
-            <button class="nl-back" type="button" data-prev>Zurück</button>
+            <input id="nl2-geb" type="date" autocomplete="bday" min="1920-01-01" max="2026-12-15">
+            <button class="btn btn-main" type="submit">Speichern</button>
           </div>
-          <p class="nl-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></p>
         </form>
-        <p class="nl-err" hidden></p>
-        <p class="nl-fail" hidden>Das hat nicht geklappt. Versuch es bitte später noch einmal.</p>
-        <p class="nl-ok" hidden>Danke, du bist eingetragen!</p>
+        <p class="nl-err" role="alert" hidden></p>
+        <p class="nl-fail" role="alert" hidden>Das hat nicht geklappt. Versuch es bitte später noch einmal.</p>
+        <p class="nl-ok" role="status" hidden>Danke, ist gespeichert! Falls noch nicht passiert, bestätige bitte die E-Mail in deinem Postfach.</p>
         <p class="nl-note">Mit dem Eintragen bist du einverstanden, dass ich dir meine Powerlifting Insights per E-Mail schicke und dir, wenn du deinen Geburtstag angibst, zum Geburtstag eine Mail schreibe. Du kannst dich jederzeit wieder abmelden. Mehr dazu steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
       </div></section>
   </div>
@@ -94,6 +93,6 @@
     </div></div>
   </section>
 </div>
-<script src="seite.js?v=577369bca2"></script>
+<script src="seite.js?v=8b974b72ce"></script>
 </body>
 </html>

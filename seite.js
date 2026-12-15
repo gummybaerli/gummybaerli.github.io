@@ -43,11 +43,11 @@ document.querySelectorAll('.book').forEach(w=>{const b=w.querySelector('.book-bt
 b.addEventListener('click',()=>{if(!fr.firstChild){const f=document.createElement('iframe');f.src=w.dataset.src;f.title='Termin für ein kostenloses Gespräch buchen';fr.appendChild(f);}
 ld.hidden=true;op.hidden=false;w.classList.add('loaded');b.setAttribute('aria-expanded','true');});
 w.querySelector('.book-close').addEventListener('click',()=>{op.hidden=true;ld.hidden=false;w.classList.remove('loaded');b.setAttribute('aria-expanded','false');w.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});});});
-document.querySelectorAll('form.nl:not(.nl-steps)').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const c=f.closest('.nl-card'),i=f.querySelector('input'),k=f.querySelector('button');
+document.querySelectorAll('form.nl:not(.nl-steps)').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const c=f.closest('.nl-card'),i=f.querySelector('[name=mail]'),k=f.querySelector('button');
 const zeige=(sel,an)=>{c.querySelector(sel).hidden=!an;};zeige('.nl-fail',false);
 if(!i.value.trim()||!i.checkValidity()){zeige('.nl-err',true);i.focus();return;}zeige('.nl-err',false);k.disabled=true;
-fetch(f.action,{method:'POST',mode:'no-cors',credentials:'omit',body:new URLSearchParams(new FormData(f))})
-.then(()=>{f.hidden=true;zeige('.nl-ok',true);}).catch(()=>{k.disabled=false;zeige('.nl-fail',true);});}));
+const d=new URLSearchParams(new FormData(f));d.set('art','eintragen');
+fetch(f.action,{method:'POST',credentials:'omit',body:d}).then(r=>r.json()).then(r=>{if(!r.ok)throw 0;f.hidden=true;zeige('.nl-ok',true);}).catch(()=>{k.disabled=false;zeige('.nl-fail',true);});}));
 addEventListener('popstate',()=>{if(navHref){const u=navHref;navHref=null;location.href=u;return;}
 if(vOpen){viewer.classList.remove('on','single');vOpen=false;if(!cur)H.classList.remove('lock');return;}if(cur)close();});
 // Zurück aus einer Unterseite (Seite aus dem Zwischenspeicher): offene Fenster schließen
@@ -63,13 +63,18 @@ document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.c
 document.querySelectorAll('a.back').forEach(a=>a.addEventListener('click',e=>{try{const r=document.referrer?new URL(document.referrer):null;
 if(r&&r.origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch(err){}}));
 // Sprungmarken: zugeklappte Ordner an der Zielstelle aufklappen; währenddessen rückt kein aufgeklappter Ordner ins Bild, sondern das Ziel
+document.querySelectorAll('.reiter').forEach(r=>{const t=[...r.querySelectorAll('[role=tab]')],fe=t.map(b=>document.getElementById(b.getAttribute('aria-controls')));
+const zeig=(i,fokus)=>{t.forEach((b,k)=>{const an=k===i;b.setAttribute('aria-selected',an?'true':'false');b.tabIndex=an?0:-1;fe[k].hidden=!an;if(!an)fe[k].querySelectorAll('video').forEach(v=>v.pause());});if(fokus)t[i].focus();};
+t.forEach((b,i)=>{b.addEventListener('click',()=>zeig(i));b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();zeig((i+d+t.length)%t.length,true);}});});
+r.zeigFeld=el=>{const i=fe.findIndex(x=>x.contains(el));if(i>=0)zeig(i);};});
 function zuAnker(ev){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;const el=document.getElementById(id);if(!el)return;
+const rt=el.closest('.reiter');if(rt&&rt.zeigFeld)rt.zeigFeld(el);
 const auf=f=>{const h=f.querySelector(':scope>.folder-head');if(h&&h.getAttribute('aria-expanded')!=='true')h.click();};
 const kette=[];let a=el.classList.contains('folder')?el:el.closest('.folder');while(a){kette.unshift(a);a=a.parentElement?a.parentElement.closest('.folder'):null;}
 window.ankerLauf=Date.now();kette.forEach(auf);if(!el.classList.contains('folder')){const fs=el.querySelectorAll('.folder');if(fs.length===1&&!fs[0].hasAttribute('data-kein-anker'))auf(fs[0]);else{const z=el.querySelector('.folder[data-anker-auf]');if(z)auf(z);}}
 const dt=el.matches('details')?el:(el.closest('details')||(el.matches('li')?el.querySelector(':scope>details'):null));if(dt)dt.open=true;
 setTimeout(()=>{const r=document.documentElement,b=r.style.scrollBehavior;for(let x=el;x;x=x.parentElement)x.classList.remove('rv'); // ohne Einblenden, sonst verschiebt es das Ziel um 26px
-if(!ev)r.style.scrollBehavior='auto';el.scrollIntoView({block:'start'});if(!ev)r.style.scrollBehavior=b;},80);}
+if(!ev)r.style.scrollBehavior='auto';(el.classList.contains('rt-feld')?el.closest('section'):el).scrollIntoView({block:'start'});if(!ev)r.style.scrollBehavior=b;},80);}
 addEventListener('hashchange',zuAnker);if(location.hash)setTimeout(zuAnker,60);
 // Weiches Scrollen erst nach dem Laden: Safari startet beim Öffnen mit #… sonst selbst einen weichen Sprung, in den zuAnker mitten hineinspringt (15.12.2026)
 addEventListener('load',()=>setTimeout(()=>H.classList.add('sanft'),600));
@@ -88,30 +93,33 @@ fs.forEach(o=>{if(o!==f){const oh=o.querySelector(':scope>.folder-head');if(oh.g
 // Angebote: immer nur eines offen (Sofia, 14.12.2026: „dass man draufklicken kann“)
 document.querySelectorAll('.angebote').forEach(l=>{const fs=[...l.querySelectorAll(':scope>.folder')];fs.forEach(f=>{const h=f.querySelector(':scope>.folder-head');h.addEventListener('click',()=>{if(h.getAttribute('aria-expanded')!=='true')return;fs.forEach(o=>{if(o!==f){const oh=o.querySelector(':scope>.folder-head');if(oh.getAttribute('aria-expanded')==='true')oh.click();}});});});});
 // Goldnuggets: immer nur ein Bereich offen (Sofia, 13.12.2026 abends: „dass die dann so einzeln angezeigt werden“)
-document.querySelectorAll('.gn-list,.gsecs,.ue-klapp').forEach(l=>{const fs=[...l.querySelectorAll(':scope>.folder')];fs.forEach(f=>{const h=f.querySelector(':scope>.folder-head');
-h.addEventListener('click',()=>{if(h.getAttribute('aria-expanded')!=='true')return;fs.forEach(o=>{if(o!==f){const oh=o.querySelector(':scope>.folder-head');if(oh.getAttribute('aria-expanded')==='true')oh.click();}});
-if(Date.now()-(window.ankerLauf||0)>600)requestAnimationFrame(()=>f.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'}));});});});
+document.querySelectorAll('.gn-list,.gsecs').forEach(l=>{const fs=[...l.querySelectorAll(':scope>.folder')];fs.forEach(f=>{const h=f.querySelector(':scope>.folder-head');
+h.addEventListener('click',()=>{if(h.getAttribute('aria-expanded')!=='true')return;fs.forEach(o=>{if(o!==f){const oh=o.querySelector(':scope>.folder-head');if(oh.getAttribute('aria-expanded')==='true')oh.click();}});});});});
+// Aufgeklapptes beginnt immer oben am Bildschirm, nicht dort, wo man hingetippt hat (Sofia, 15.12.2026: „dass der text auf meinem handy viel weiter oben ist und oben beginnt“)
+const vonHand=()=>Date.now()-(window.ankerLauf||0)>600,mobil=()=>innerWidth<1100||matchMedia('(pointer:coarse)').matches,nachOben=(el,b)=>requestAnimationFrame(()=>el.scrollIntoView({block:b||'start',behavior:reduce?'auto':'smooth'}));
+document.querySelectorAll('.folder').forEach(f=>{const h=f.querySelector(':scope>.folder-head'),liste=f.matches('.gn-list>.folder,.gsecs>.folder');
+h.addEventListener('click',()=>{if(h.getAttribute('aria-expanded')==='true'&&vonHand()&&(liste||mobil()))nachOben(f);});});
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&vonHand()&&mobil()&&d.getBoundingClientRect().bottom>innerHeight-20)nachOben(d);}));
 // Galerie: Teile eines Albums (Sofia, 13.12.2026 abends); beim Zuklappen halten die Clips an, beim Schließen des Fensters klappt alles zu
 document.querySelectorAll('.gsec').forEach(f=>{const b=f.querySelector(':scope>.folder-body'),stop=()=>{if(b.hidden)b.querySelectorAll('video').forEach(v=>v.pause());};
 f.querySelector(':scope>.folder-head').addEventListener('click',stop);f.querySelector(':scope>.folder-body>.folder-close').addEventListener('click',stop);});
 document.querySelectorAll('.sheet').forEach(s=>{if(!s.querySelector('.gsec'))return;new MutationObserver(()=>{if(!s.classList.contains('on'))s.querySelectorAll('.gsec.open>.folder-head').forEach(h=>h.click());}).observe(s,{attributes:true,attributeFilter:['class']});});
 // E-Book: „Jetzt eintragen“ klappt das Formular auf, der Cursor steht im ersten Feld
 document.querySelectorAll('.eb-fold').forEach(f=>{const h=f.querySelector(':scope>.folder-head');h.addEventListener('click',()=>{if(h.getAttribute('aria-expanded')!=='true')return;
-const i=f.querySelector('input:not([type=hidden])');if(i)i.focus({preventScroll:true});});});
-// Newsletter in 3 Schritten: E-Mail, Name, Geburtstag (Sofia, 13.12.2026)
-document.querySelectorAll('form.nl-steps').forEach(f=>{const c=f.closest('.nl-card'),st=[...f.querySelectorAll('.nl-step')],dots=[...f.querySelectorAll('.nl-dots i')],err=c.querySelector('.nl-err');let s=0;
-const msg=['Bitte gib eine gültige E-Mail-Adresse ein.','Bitte gib deinen Namen ein.','Bitte gib deinen Geburtstag vollständig ein oder lass das Feld leer.'];
-const feld=i=>st[i].querySelector('input:not([type=hidden])');
-const zeig=i=>{st.forEach((x,k)=>x.hidden=k!==i);dots.forEach((d,k)=>d.classList.toggle('on',k<=i));s=i;feld(i).focus({preventScroll:true});};
-const ok=i=>{const x=feld(i),g=(!x.required||!!x.value.trim())&&x.checkValidity();err.textContent=msg[i];err.hidden=g;if(!g)x.focus();return g;};
-f.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>{if(ok(s))zeig(s+1);}));
-f.querySelectorAll('[data-prev]').forEach(b=>b.addEventListener('click',()=>{err.hidden=true;zeig(s-1);}));
-f.addEventListener('keydown',e=>{if(e.key==='Enter'&&s<st.length-1){e.preventDefault();if(ok(s))zeig(s+1);}});
-f.addEventListener('submit',e=>{e.preventDefault();if(s<st.length-1){if(ok(s))zeig(s+1);return;}if(!ok(s))return;
-const d=f.querySelector('input[type=date]'),h=f.querySelector('input[type=hidden]');if(d&&h){const p=d.value.split('-');h.value=p.length===3?p[2]+'.'+p[1]+'.'+p[0]:d.value;h.disabled=!h.value;}
-const k=f.querySelector('button[type=submit]');k.disabled=true;c.querySelector('.nl-fail').hidden=true;
-fetch(f.action,{method:'POST',mode:'no-cors',credentials:'omit',body:new URLSearchParams(new FormData(f))})
-.then(()=>{f.hidden=true;c.querySelector('.nl-ok').hidden=false;}).catch(()=>{k.disabled=false;c.querySelector('.nl-fail').hidden=false;});});});
+const i=f.querySelector('[name=mail]');if(i)i.focus({preventScroll:true});});});
+// Newsletter: mit der E-Mail-Adresse ist man eingetragen, Name und Geburtstag danach freiwillig (Sofia, 15.12.2026)
+document.querySelectorAll('form.nl-steps').forEach(f=>{const c=f.closest('.nl-card'),[eins,zwei]=f.querySelectorAll('.nl-step'),err=c.querySelector('.nl-err'),fail=c.querySelector('.nl-fail');
+const mail=eins.querySelector('input'),name=zwei.querySelector('input[type=text]'),geb=zwei.querySelector('input[type=date]');let schein='';
+f.addEventListener('submit',e=>{e.preventDefault();const erst=zwei.hidden,feld=erst?mail:geb;fail.hidden=true;
+const gut=erst?!!mail.value.trim()&&mail.checkValidity():geb.checkValidity();err.hidden=gut;
+if(!gut){err.textContent=erst?'Bitte gib eine gültige E-Mail-Adresse ein.':'Bitte gib deinen Geburtstag vollständig ein oder lass das Feld leer.';feld.focus();return;}
+const ende=()=>{f.hidden=true;c.querySelector('.nl-ok').hidden=false;};if(!erst&&!name.value.trim()&&!geb.value){ende();return;}
+const t=geb.value.split('-'),d=new URLSearchParams(erst?new FormData(f):{});d.set('art',erst?'eintragen':'angaben');
+if(!erst){d.set('k',schein);d.set('name',name.value.trim());d.set('geburtstag',t.length===3?t[2]+'.'+t[1]+'.'+t[0]:'');}
+const k=(erst?eins:zwei).querySelector('button');k.disabled=true;
+fetch(f.action,{method:'POST',credentials:'omit',body:d}).then(r=>r.json()).then(r=>{if(!r.ok)throw 0;if(!erst){ende();return;}schein=r.k||'';
+eins.hidden=true;zwei.hidden=false;c.querySelectorAll('.nl-text,.soon').forEach(x=>x.hidden=true);zwei.querySelector('.nl-da').focus({preventScroll:true});})
+.catch(()=>{k.disabled=false;fail.hidden=false;});});});
 // Kontaktformular (Google Formular „gummybaerli Kontakt“ von office@, neue Nachrichten kommen per Mail)
 document.querySelectorAll('form.kf').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const z=q=>f.querySelector(q);z('.kf-fail').hidden=true;
 const bad=[...f.querySelectorAll('input,textarea')].find(x=>!x.value.trim()||!x.checkValidity());
