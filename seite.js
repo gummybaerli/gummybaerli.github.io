@@ -73,8 +73,18 @@ const auf=f=>{const h=f.querySelector(':scope>.folder-head');if(h&&h.getAttribut
 const kette=[];let a=el.classList.contains('folder')?el:el.closest('.folder');while(a){kette.unshift(a);a=a.parentElement?a.parentElement.closest('.folder'):null;}
 window.ankerLauf=Date.now();kette.forEach(auf);if(!el.classList.contains('folder')){const fs=el.querySelectorAll('.folder');if(fs.length===1&&!fs[0].hasAttribute('data-kein-anker'))auf(fs[0]);else{const z=el.querySelector('.folder[data-anker-auf]');if(z)auf(z);}}
 const dt=el.matches('details')?el:(el.closest('details')||(el.matches('li')?el.querySelector(':scope>details'):null));if(dt)dt.open=true;
-setTimeout(()=>{const r=document.documentElement,b=r.style.scrollBehavior;for(let x=el;x;x=x.parentElement)x.classList.remove('rv'); // ohne Einblenden, sonst verschiebt es das Ziel um 26px
-if(!ev)r.style.scrollBehavior='auto';(el.classList.contains('rt-feld')?el.closest('section'):el).scrollIntoView({block:'start'});if(!ev)r.style.scrollBehavior=b;},80);}
+const ziel=el.classList.contains('rt-feld')?el.closest('section'):el,m=document.querySelector('main'),r=document.documentElement,nr=window.ankerNr=(window.ankerNr||0)+1;
+let hand=false,zuletzt=null;const stopp=()=>{hand=true;};['wheel','touchstart','keydown','pointerdown'].forEach(n=>addEventListener(n,stopp,{once:true,passive:true}));
+// Springt zum Ziel und korrigiert nach, wenn Schrift oder Adressleiste die Seite danach noch verschieben, außer man scrollt schon selbst (16.12.2026)
+const hin=weich=>{if(hand||nr!==window.ankerNr||!ziel.getClientRects().length||(zuletzt!==null&&Math.abs(scrollY-zuletzt)>150))return;
+const ab=()=>ziel.getBoundingClientRect().top-parseFloat(getComputedStyle(ziel).scrollMarginTop);
+// Kurze Seite: unten so viel Platz schaffen, dass das Ziel ganz nach oben kommt, gemessen an der Höhe ohne Adressleiste (Deals, PayPal-Bereich)
+if(m){const p=document.createElement('div');p.style.cssText='position:fixed;top:0;width:0;height:100lvh;visibility:hidden';document.body.append(p);const hoch=Math.max(innerHeight,p.offsetHeight);p.remove();
+const fehlt=Math.ceil(ab()+scrollY+hoch-r.scrollHeight);if(fehlt>0)m.style.paddingBottom=parseFloat(getComputedStyle(m).paddingBottom)+fehlt+'px';}
+if(Math.abs(ab())>1){const b=r.style.scrollBehavior;if(!weich)r.style.scrollBehavior='auto';ziel.scrollIntoView({block:'start'});if(!weich)r.style.scrollBehavior=b;}
+zuletzt=weich?null:scrollY;};
+setTimeout(()=>{for(let x=el;x;x=x.parentElement)x.classList.remove('rv'); // ohne Einblenden, sonst verschiebt es das Ziel um 26px
+hin(!!ev);(ev?[1500,2500]:[300,1000,2200]).forEach(z=>setTimeout(()=>hin(false),z));},80);}
 addEventListener('hashchange',zuAnker);if(location.hash)setTimeout(zuAnker,60);
 // Weiches Scrollen erst nach dem Laden: Safari startet beim Öffnen mit #… sonst selbst einen weichen Sprung, in den zuAnker mitten hineinspringt (15.12.2026)
 addEventListener('load',()=>setTimeout(()=>H.classList.add('sanft'),600));
@@ -141,7 +151,9 @@ if(!ok){location.href='mailto:'+t;return;}if(!b.dataset.lbl)b.dataset.lbl=l.text
 clearTimeout(b._t);b._t=setTimeout(()=>{l.textContent=b.dataset.lbl;b.classList.remove('ok');},1800);}));
 // Einblenden beim Scrollen, Zahlen hochzählen, Zeitstrahl füllt sich (Sofia: „grafisch ansprechender … dass mehr passiert“)
 const rvSel='.tz,.aff,.home-sec>h2,.home-sec>*:not(h2),.lp-sec>h2,.lp-sec>*:not(h2),.tl li,.cta-band,.toc';
-const rv=[...document.querySelectorAll(rvSel)].filter(x=>!x.closest('.sheet,.layer'));
+// Das Ziel eines Links mit #… blendet nicht ein, sonst springt der Browser beim Laden 26px daneben (16.12.2026)
+let anker=null;try{anker=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch(err){}
+const rv=[...document.querySelectorAll(rvSel)].filter(x=>!x.closest('.sheet,.layer')&&!(anker&&x.contains(anker)));
 const zaehl=c=>{const z=c.dataset.n,v=parseFloat(z.replace(/\./g,'').replace(',','.')),t0=performance.now(),D=1300;
 const st=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);c.textContent=p<1?Math.round(v*e).toLocaleString('de-DE'):z;if(p<1)requestAnimationFrame(st);};requestAnimationFrame(st);};
 const cnt=[...document.querySelectorAll('.cnt[data-n]')];
