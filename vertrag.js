@@ -1,8 +1,8 @@
 // Widerruf und Kündigung: 1. ausfüllen, 2. prüfen und bestätigen (§ 13a FAGG)
 document.querySelectorAll('form.vf').forEach(f=>{const z=q=>f.querySelector(q),felder=()=>[...z('.vf-1').querySelectorAll('input:not([type=hidden]),select,textarea')].filter(x=>x.name!=='webseite'&&!x.closest('[hidden]'));
 const w=z('[name=wann]'),g=z('[data-grund]');if(w&&g){const en=z('[data-ende]'),[frage,erg]=en.children,bd=z('[name=bestellt]'),h=new Date(),heute=Date.UTC(h.getFullYear(),h.getMonth(),h.getDate());
-// Vertragsende: nach dem laufenden Zeitraum (28 Tage ab Buchung) noch 1 weiterer, mindestens 3 (AGB Punkt 8)
-bd.max=new Date(heute).toISOString().slice(0,10);const ende=()=>{const b=Date.parse(bd.value),n=(heute-b)/864e5,gut=n>=0;frage.hidden=gut;erg.hidden=!gut;
+// Vertragsende: nach dem laufenden Zeitraum (28 Tage ab Beginn) noch 1 weiterer, mindestens 3 (AGB Punkt 8). Der Beginn darf bis 30 Tage in der Zukunft liegen
+bd.max=new Date(heute+30*864e5).toISOString().slice(0,10);const ende=()=>{const b=Date.parse(bd.value),n=(heute-b)/864e5,gut=n>=-30;frage.hidden=gut;erg.hidden=!gut;
 if(gut)erg.querySelector('b').textContent='am '+new Date(b+(Math.max(Math.floor(n/28)+2,3)*28-1)*864e5).toISOString().slice(0,10).split('-').reverse().join('.');};bd.addEventListener('input',ende);bd.addEventListener('change',ende);ende();
 const um=()=>{const an=w.value.startsWith('Sofort');g.hidden=!an;en.hidden=an;g.querySelector('textarea').required=an;};w.addEventListener('change',um);um();}
 const wert=x=>x.type==='date'&&x.value?x.value.split('-').reverse().join('.'):x.value.trim();
