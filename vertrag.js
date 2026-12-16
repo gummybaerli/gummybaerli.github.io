@@ -17,6 +17,3 @@ f.addEventListener('submit',e=>{e.preventDefault();if(eins){if(!gut())return;}el
 const d=new URLSearchParams(new FormData(f)),b=z('[name=bestellt]');if(b)d.set('bestellt',wert(b));if(g&&g.hidden)d.delete('grund');
 fetch(f.action,{method:'POST',credentials:'omit',body:d}).then(r=>r.json()).then(r=>{if(!r.ok)throw 0;z('.vf-1').hidden=z('.kf-note').hidden=true;if(!eins)z('.vf-2').hidden=true;z('.kf-ok').hidden=false;})
 .catch(()=>{k.disabled=false;z('.kf-fail').hidden=false;});});});
-// Aufgeklapptes beginnt am Handy und Tablet oben am Bildschirm, wie auf den anderen Seiten (seite.js)
-document.querySelectorAll('details.kl').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&(innerWidth<1100||matchMedia('(pointer:coarse)').matches))
-requestAnimationFrame(()=>d.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));}));

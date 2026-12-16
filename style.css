@@ -1068,3 +1068,44 @@ h1,h2,h3{text-wrap:balance}
 .kl-klein>div{padding:0 16px 12px;font-size:14px;line-height:1.45;color:var(--muted-strong)}
 @media (min-width:1000px){.vtr div{position:absolute;top:100%;left:0;margin-top:8px}}
 .doc .kf .vf-ende{margin:-4px 4px 2px}.vf-ende b{color:var(--text)}
+/* Zahlen über dem Wettkampf-Archiv zum Antippen, darunter klappt die passende Liste auf (Sofia, 16.12.2026) */
+.wk-zahl{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;width:100%;text-align:center;transition:background .2s,border-color .2s}
+.wk-zahl .fchev{width:16px;height:16px;margin-top:8px;opacity:.7;transition:transform .25s}
+.wk-zahl[aria-expanded=true]{background:rgba(255,255,255,.12);border-color:rgba(255,77,94,.5)}
+.wk-zahl[aria-expanded=true] .fchev{transform:rotate(180deg)}
+.wk-liste{display:grid;gap:10px;max-width:560px;margin:-8px auto 22px}
+.wk-liste[hidden]{display:none}
+.wk-liste .row{min-height:74px;padding:10px 16px 10px 10px}
+a.hl{color:inherit}
+/* Startfoto am Handy: Text auf Höhe der Stange (Sofia, 16.12.2026: „ich will den text hier um einiges weiter oben also ca. auf höhe der STange“) */
+@media (max-width:799px){
+  .hero::before{background:linear-gradient(to bottom,rgba(10,6,8,.1) 0,rgba(10,6,8,.55) 22%,rgba(10,6,8,.7) 45%,rgba(10,6,8,.76) 75%,rgba(10,6,8,.5) 92%,rgba(10,6,8,0) 100%)}
+  .hero-text{margin-top:-382px}
+}
+/* Fußzeile: beim Aufklappen von „Vertrag widerrufen oder kündigen“ bleibt alles in einer Linie stehen (16.12.2026) */
+@media (min-width:600px){.site-footer .wrap{align-items:flex-start}.site-footer .wrap>:not(.foot-brand){padding-top:5.5px}}
+@media (min-width:600px) and (max-width:999px){.vtr div{flex-direction:column;gap:8px}} /* sonst wird das offene Feld breiter und schiebt die anderen Links */
+/* Nur 2 Videos: am Computer gleich groß nebeneinander (16.12.2026) */
+@media (min-width:800px){.yt-zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:760px;margin:0 auto;align-items:start}.yt-zwei .yt-feat+.yt-more{display:block;margin:0}.yt-zwei .yt-vid{border-radius:12px}.yt-zwei .av-title{margin-top:10px;font-size:15px;line-height:1.35;text-align:left}.yt-zwei .v-item{gap:10px}.yt-zwei .yt-play{display:none}}
+/* Lesbarkeit und Platz (Sofia, 16.12.2026: „schau überall, überhaupt beim ATF, dass der text mit dem kontrast etc. gut lesbar ist und der Platz gut verwendet wird“) */
+:root{--muted:rgba(255,255,255,.7);--muted-strong:rgba(255,255,255,.9)}
+.hero .bio{font-weight:500}
+.angebote .ang-p small,.ang-n small,.ang-n small .nb{font-size:12.5px}
+.ang-n small .soon{font-size:11.5px;padding:2px 8px;margin-left:4px;white-space:nowrap}
+.aff-tag{font-size:12px}
+.tz-termin .book-note,.tz-termin .book-note a{font-size:13px;line-height:1.5;color:var(--muted)}
+.res-body>p,.sec-lead,.nl-text,.book-note,.nl-note,.tz-termin p{text-wrap:pretty}
+.sub .back{margin-top:8px}
+@media (min-width:390px){.ang-n{-webkit-hyphens:none;hyphens:none}} /* darunter passt „Individualisierter“ nicht in eine Zeile */
+@media (max-width:389px){.ang-n small,.ang-n small .nb{font-size:12px}}
+.book-load .ic-cal{width:64px;height:64px;border-radius:16px}.book-load .ic-cal svg{width:32px;height:32px}
+.btn-yt{background:#E60000}
+.eb-book{background:linear-gradient(rgba(70,0,16,.36),rgba(70,0,16,.36)),var(--verlauf)}
+@media (max-width:799px){
+  .hero::before{z-index:1;background:linear-gradient(to bottom,rgba(10,6,8,.1) 0,rgba(10,6,8,.18) 18%,rgba(10,6,8,.38) 30%,rgba(10,6,8,.52) 48%,rgba(10,6,8,.72) 58%,rgba(10,6,8,.78) 80%,rgba(10,6,8,.6) 92%,rgba(10,6,8,0) 100%)} /* z-index: sonst liegt die Abdunklung hinter dem bewegten Foto */
+  .hero-text{z-index:2;padding:0 14px}
+  .hero .bio{max-width:374px}
+  .home .tz-list{margin-top:20px}
+  .tz .aff-media{aspect-ratio:2/1}
+  .tz .aff-media .aff-app{width:25%}
+}
