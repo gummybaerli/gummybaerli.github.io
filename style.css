@@ -1091,7 +1091,7 @@ a.hl{color:inherit}
 :root{--muted:rgba(255,255,255,.7);--muted-strong:rgba(255,255,255,.9)}
 .hero .bio{font-weight:500}
 .angebote .ang-p small,.ang-n small,.ang-n small .nb{font-size:12.5px}
-.ang-n small .soon{font-size:11.5px;padding:2px 8px;margin-left:4px;white-space:nowrap}
+.ang-n small .soon{font-size:12px;padding:2px 8px;margin-left:0;white-space:nowrap}
 .aff-tag{font-size:12px}
 .tz-termin .book-note,.tz-termin .book-note a{font-size:13px;line-height:1.5;color:var(--muted)}
 .res-body>p,.sec-lead,.nl-text,.book-note,.nl-note,.tz-termin p{text-wrap:pretty}
@@ -1109,3 +1109,81 @@ a.hl{color:inherit}
   .tz .aff-media{aspect-ratio:2/1}
   .tz .aff-media .aff-app{width:25%}
 }
+/* Design „Metall mit roten Knöpfen“ (Variante D, von Sofia am 16.12.2026 gewählt) */
+:root{--card-border:transparent}
+body{background:#0a0a0c}
+.bg{background:radial-gradient(100% 34% at 50% 0%,rgba(190,30,48,.34),transparent 72%),linear-gradient(180deg,#15131a,#0c0c0f 50%,#0a0a0c)}
+.fx i{opacity:.4}
+.tz,.card,.w-box,.nl-card,.kf,.ch-card,.cta-band,.soon-box,.eb,.mcard,.wk-zahl{border:1.5px solid transparent;-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(165deg,#2f3036 0%,#1e1f23 38%,#17181b 70%,#222328 100%) padding-box,linear-gradient(150deg,#c9ccd4 0%,#55575f 18%,#26272b 45%,#3a3b41 70%,#a08070 100%) border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 6px rgba(0,0,0,.5),0 28px 54px -14px rgba(0,0,0,.9)}
+.tz-l,.folder-head:not(.card),.tl-c,.plat,.vt,.kl,.toc a,.angebote li,.tz-win-a,.menu a{border:1px solid transparent;background:linear-gradient(180deg,#35363d,#24252a) padding-box,linear-gradient(180deg,#80828b,#33343a 60%,#1b1c1f) border-box;box-shadow:0 6px 12px -4px rgba(0,0,0,.65)}
+.tz .res-media,.stack,.tz .res-media .stack{background:radial-gradient(80% 70% at 50% 18%,#3b3d45,#101114 88%);box-shadow:inset 0 3px 12px rgba(0,0,0,.75),inset 0 -1px 0 rgba(255,255,255,.14)}
+.rt-leiste,.kf input,.kf textarea,.kf select,.nl input{background-color:#0f1012;box-shadow:inset 0 3px 8px rgba(0,0,0,.85),inset 0 -1px 0 rgba(255,255,255,.14)}
+.btn-main,.rt-leiste button[aria-selected=true]{color:#fff;background:linear-gradient(180deg,#d93545 0%,#c92a3a 52%,#a91d2d 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.38),inset 0 -2px 0 rgba(60,0,10,.5),0 2px 3px rgba(0,0,0,.6),0 14px 26px -8px rgba(215,40,60,.55)}
+.tag{background:linear-gradient(180deg,#4a2027,#2e1418);border-color:rgba(255,120,120,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.pr:not(.wk-zahl),.checks li,.yt-card,.book:not(.loaded){border:1px solid transparent;-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,#2c2d33,#1d1e22) padding-box,linear-gradient(180deg,#6c6e77,#2f3036 60%,#1b1c1f) border-box;box-shadow:0 6px 12px -4px rgba(0,0,0,.65)}
+
+/* Titel im Startfoto größer (Sofia, 16.12.2026: „mach den titel mit finde heraus einen ticken größer damit der platz besser verwendet wird“) */
+@media (max-width:799px){.hero h1{font-size:clamp(32px,9.6vw,44px);line-height:1.08;max-width:none;letter-spacing:-.03em}.hero-text{margin-top:-390px}.hero .pre{margin-bottom:10px}}
+@media (min-width:800px){.hero h1{font-size:clamp(42px,4.9vw,66px)}}
+
+/* Weiche Übergänge zwischen den Seiten (Sofia, 16.12.2026: „ziemlich ruckartig auf die unterseite weitergeleitet schau dass das viel smoother passiert“) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:seite-weg .22s ease both}
+::view-transition-new(root){animation:seite-da .42s cubic-bezier(.2,.75,.2,1) both}
+@keyframes seite-weg{to{opacity:0}}
+@keyframes seite-da{from{opacity:0;transform:translateY(14px)}}
+main{transition:opacity .4s ease}
+html.anker main{opacity:0;transition:none}
+.folder.open>.folder-body,.wk-liste:not([hidden]),.rt-feld:not([hidden]),details[open]>:not(summary){animation:auf .36s cubic-bezier(.2,.75,.2,1)}
+@keyframes auf{from{opacity:0;transform:translateY(-8px)}}
+
+/* Kleine Effekte: am Computer beim Drüberfahren, am Handy beim Antippen (Sofia, 16.12.2026: „wenn man mit der maus wo drüber fährt dass es dann dünkler wird“) */
+.tz-l,.folder-head,.tl-c>summary,.card,.mcard,.toc a,.back,.burger,.wk-zahl,.ang{transition:filter .25s,transform .25s,border-color .25s,box-shadow .25s,opacity .8s}
+.tz-l .chev,.folder-head svg:last-child,.card .chev{transition:transform .25s,opacity .25s}
+.btn{transition:transform .2s,filter .25s,box-shadow .25s,background-color .25s}
+.gallery button img,.yt-vid img,.v-th img,.yt-mini-th img,.tz .res-media>img,.album img{transition:transform .6s cubic-bezier(.2,.75,.2,1),filter .35s}
+.social button{transition:transform .25s,color .25s,filter .25s}
+@media (hover:hover) and (pointer:fine){
+  .gallery button:hover img,.yt-vid:hover>img,.v-item:hover .v-th img,.yt-mini:hover .yt-mini-th img,.album:hover img{filter:brightness(.6);transform:scale(1.05)}
+  .tz:hover .res-media>img{filter:brightness(.78)}
+  .yt-vid:hover .yt-play{transform:translate(-50%,-50%) scale(1.12)}
+  .yt-play{transition:transform .3s cubic-bezier(.2,.75,.2,1)}
+  .tz-l:hover,.folder-head:not(.btn):hover,.tl-c>summary:hover,.mcard:hover,.toc a:hover,.wk-zahl:hover,a.card:hover,button.card:hover{filter:brightness(.74)}
+  .tz-l:hover .chev,a.card:hover .chev{transform:translateX(4px)}
+  .btn-main:hover,.btn-yt:hover{filter:brightness(.84);transform:translateY(-2px)}
+  .btn-o:hover,.btn-sec:hover,.btn-yt-o:hover{filter:brightness(.8);transform:translateY(-2px)}
+  .btn:active{transform:scale(.97)}
+  .social button:hover{transform:translateY(-3px) scale(1.12)}
+  .burger:hover,.back:hover{filter:brightness(1.35)}
+  .tz{position:relative}
+  .tz::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.085),transparent 70%)}
+  .tz:hover::before{opacity:1}
+}
+@media (hover:none){.tz-l:active,.folder-head:active,.card:active,.mcard:active,.toc a:active,.wk-zahl:active,.btn:active{filter:brightness(.74);transform:scale(.975)}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root),.folder.open>.folder-body,.wk-liste,.rt-feld,details[open]>:not(summary){animation:none!important}main{transition:none}}
+
+/* Abstände und Größen (Sofia, 16.12.2026: „prüfe alle empfohlenen abstands regeln, schrirftgröße, abstand zum rand etc. und format“):
+   Antippflächen mindestens 44 px hoch, Schrift ab 12 px, Seitenrand 16 px, Zeilen am Computer höchstens etwa 75 Zeichen */
+.social{gap:7px}
+.social button{width:44px;height:44px;padding:8.5px}
+.hero .social{margin:14px 0 10px}
+.site-footer a,.site-footer summary,.tl-a,.doc .back{min-height:44px;display:inline-flex;align-items:center}
+.site-footer .wrap{row-gap:0}
+.site-footer .wrap>div:last-child{min-height:44px;display:flex;align-items:center}
+@media (min-width:600px){.site-footer .wrap>:not(.foot-brand){padding-top:0}}
+.vtr div{margin-top:0;row-gap:0}
+.tag{gap:7px}
+.btn{min-height:44px}
+.ang-n{line-height:1.35}
+@media (min-width:800px){.tz-insights .nl-card{max-width:none;margin-top:14px}.ang-tipp,.w-note,.nl-text,.doc p,.doc li,.fb-h{max-width:72ch}.hero .social{margin:16px 0 0 -8px}}
+/* Angebote am Computer: gleich hohe Zeilen, Hinweise nebeneinander, letzte Zeile füllt die Breite (16.12.2026) */
+@media (min-width:800px){.ang-head{min-height:66px}.angebote>li.ang:last-child:nth-child(odd){grid-column:1/-1}
+.tz .res-body>p.ang-tipp{display:inline-flex;box-sizing:border-box;vertical-align:top;width:calc(50% - 4px);max-width:none;min-height:88px;margin:0 0 12px}.tz .res-body>p.ang-tipp+p.ang-tipp{margin-left:8px}
+.tz-insights .nl-card{text-align:left;padding:24px 26px}.tz-insights .nl-lbl{margin-left:0}}
+.angebote li.ang .ang-pts li{background:none;border:0;box-shadow:none}
+.angebote li.ang>.ang-head{background:none;border:0;box-shadow:none;max-width:none;margin:0}
+.toc a{min-height:44px;display:inline-flex;align-items:center}
+.site-footer a[href="agb.html"]{min-width:44px}.foot-brand{min-height:44px}
+@media (min-width:800px){.tz-insights .nl-card .nl-note{max-width:84ch}.lp-sec .ang-tipp{max-width:72ch}}
+/* Kontaktseite am Computer: alle Kästen gleich breit (16.12.2026) */
+@media (min-width:800px){.lp-sec#formular .folder-head,.lp-sec#formular .kf,.lp-sec#newsletter>.nl-card{max-width:760px}}

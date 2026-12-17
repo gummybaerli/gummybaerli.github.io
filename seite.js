@@ -77,7 +77,8 @@ document.querySelectorAll('.reiter').forEach(r=>{const t=[...r.querySelectorAll(
 const zeig=(i,fokus)=>{t.forEach((b,k)=>{const an=k===i;b.setAttribute('aria-selected',an?'true':'false');b.tabIndex=an?0:-1;fe[k].hidden=!an;if(!an)fe[k].querySelectorAll('video').forEach(v=>v.pause());});if(fokus)t[i].focus();};
 t.forEach((b,i)=>{b.addEventListener('click',()=>{zeig(i);});b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();zeig((i+d+t.length)%t.length,true);}});});
 r.zeigFeld=el=>{const i=fe.findIndex(x=>x.contains(el));if(i>=0)zeig(i);};});
-function zuAnker(ev){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;const el=document.getElementById(id);if(!el)return;
+const da=()=>H.classList.remove('anker');
+function zuAnker(ev){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;const el=document.getElementById(id);if(!el){da();return;}
 const rt=el.closest('.reiter');if(rt&&rt.zeigFeld)rt.zeigFeld(el);
 const auf=f=>{const h=f.querySelector(':scope>.folder-head');if(h&&h.getAttribute('aria-expanded')!=='true')h.click();};
 const kette=[];let a=el.classList.contains('folder')?el:el.closest('.folder');while(a){kette.unshift(a);a=a.parentElement?a.parentElement.closest('.folder'):null;}
@@ -94,8 +95,8 @@ const fehlt=Math.ceil(ab()+scrollY+hoch-r.scrollHeight);if(fehlt>0)m.style.paddi
 if(Math.abs(ab())>1){const b=r.style.scrollBehavior;if(!weich)r.style.scrollBehavior='auto';ziel.scrollIntoView({block:'start'});if(!weich)r.style.scrollBehavior=b;}
 zuletzt=weich?null:scrollY;};
 setTimeout(()=>{for(let x=el;x;x=x.parentElement)x.classList.remove('rv'); // ohne Einblenden, sonst verschiebt es das Ziel um 26px
-hin(!!ev);(ev?[1500,2500]:[300,1000,2200]).forEach(z=>setTimeout(()=>hin(false),z));},80);}
-addEventListener('hashchange',zuAnker);if(location.hash)setTimeout(zuAnker,60);
+hin(!!ev);da();(ev?[1500,2500]:[300,1000,2200]).forEach(z=>setTimeout(()=>hin(false),z));},ev?80:0);}
+addEventListener('hashchange',zuAnker);if(location.hash)setTimeout(zuAnker,0);
 // Weiches Scrollen erst nach dem Laden: Safari startet beim Öffnen mit #… sonst selbst einen weichen Sprung, in den zuAnker mitten hineinspringt (15.12.2026)
 addEventListener('load',()=>setTimeout(()=>H.classList.add('sanft'),600));
 // Sprungmarken auf derselben Seite ersetzen den Eintrag im Verlauf, damit „Zurück“ gleich zur vorigen Seite führt
@@ -103,6 +104,9 @@ document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.met
 const a=e.target.closest('a[href^="#"]');if(!a||a.closest('.sheet,.layer'))return;const h=a.getAttribute('href');if(h.length<2)return;
 let el=null;try{el=document.getElementById(decodeURIComponent(h.slice(1)));}catch(err){}if(!el)return;
 e.preventDefault();history.replaceState(history.state,'',h);zuAnker();});
+// Lichtpunkt folgt der Maus über Karten und Knöpfe (Sofia, 16.12.2026: „ich will so sachen auch haben z.b. so kleine effekte“)
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce)document.addEventListener('pointermove',e=>{const k=e.target.closest&&e.target.closest('.tz,.btn-main,.card,.mcard,.ang');if(!k)return;
+const b=k.getBoundingClientRect();k.style.setProperty('--mx',(e.clientX-b.left).toFixed(0)+'px');k.style.setProperty('--my',(e.clientY-b.top).toFixed(0)+'px');},{passive:true});
 // Geburtstag: kein Datum nach heute
 {const d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 document.querySelectorAll('input[type=date][autocomplete=bday]').forEach(i=>{i.max=t;});}
