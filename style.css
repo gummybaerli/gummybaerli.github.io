@@ -300,11 +300,20 @@ h2{font-size:clamp(28px,4.4vw,40px);font-weight:700;letter-spacing:-.025em;line-
 .pstack .p2{transform:translateX(-62px) rotate(-9deg)}
 .pstack .p3{transform:translateX(62px) rotate(9deg)}
 .pstack .p2b{transform:translateX(46px) rotate(8deg)}
+/* Vorderes Foto unbeschnitten und frei vom Schild oben, die 2 dahinter rücken weiter nach außen, je nach Breite der Karte (Sofia, 26.12.2026) */
+.pstack.ganz{container-type:inline-size}
+.pstack.ganz .p1{top:38px;width:156px;height:158px;margin-left:-78px}
+.pstack.ganz .p2{transform:translateX(-54px) rotate(-9deg);transform:translateX(calc(-1*min(72px,50cqw - 76px))) rotate(-9deg)}
+.pstack.ganz .p3{transform:translateX(54px) rotate(9deg);transform:translateX(min(72px,50cqw - 76px)) rotate(9deg)}
+@container (max-width:297px){.pstack.ganz .p1{top:54px;width:146px;height:148px;margin-left:-73px}}
 .pstack .cnt{position:absolute;right:10px;top:10px;z-index:4;padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:600;line-height:1.3;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .sgal{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .sgal button{grid-column:auto;aspect-ratio:3/4;border-radius:14px}
 .sgal .cap{display:none}
 @media (min-width:480px){.sgal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Fotos unbeschnitten nebeneinander, alle gleich hoch (Sofia, 26.12.2026) */
+.sgal.ganz{grid-template-columns:var(--spalten)}
+.sgal.ganz button{aspect-ratio:var(--form)}
 .credit a{color:var(--muted-strong);text-decoration:underline;text-underline-offset:2px}
 .yt-card .yt-ava{border-radius:50%;object-fit:cover}
 .burger{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(18,8,12,.5);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -1187,3 +1196,37 @@ html.anker main{opacity:0;transition:none}
 @media (min-width:800px){.tz-insights .nl-card .nl-note{max-width:84ch}.lp-sec .ang-tipp{max-width:72ch}}
 /* Kontaktseite am Computer: alle Kästen gleich breit (16.12.2026) */
 @media (min-width:800px){.lp-sec#formular .folder-head,.lp-sec#formular .kf,.lp-sec#newsletter>.nl-card{max-width:760px}}
+
+/* Suche oben im Menü, am Computer dazu eine Suchleiste oben rechts (Sofia, 26.12.2026: „fang mir der suchleiste an“) */
+.su[hidden],.su-x[hidden],.su-liste[hidden],.su-nix[hidden],.menu[hidden]{display:none}
+.su{flex:none;padding:9px 64px 12px 20px}
+.su-feld{position:relative}
+.su-feld>svg{position:absolute;left:16px;top:14px;width:20px;height:20px;color:var(--muted);pointer-events:none}
+.su input{display:block;width:100%;height:48px;padding:0 46px;border:1px solid transparent;border-radius:24px;color:var(--text);font:inherit;font-size:16px;-webkit-appearance:none;appearance:none}
+.su input,.such{background-color:#0f1012;box-shadow:inset 0 3px 8px rgba(0,0,0,.85),inset 0 -1px 0 rgba(255,255,255,.14),0 0 0 1px rgba(255,255,255,.16)}
+.su input::placeholder{color:var(--muted);opacity:1}
+.su input::-webkit-search-cancel-button,.su input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+.su input:focus{outline:2px solid rgba(255,255,255,.55);outline-offset:2px}
+.su-x{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--muted-strong);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.su-x svg{width:22px;height:22px;padding:5px;border-radius:50%;background:rgba(255,255,255,.2);stroke-width:3}
+.su:not([hidden])+.sheet-scroll{padding-top:6px;padding-bottom:calc(44px + var(--tast,0px))}
+#sh-menu .menu{max-width:none}
+.su-stand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.su-liste{list-style:none;display:grid;gap:8px}
+.su-l{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:10px 16px 10px 20px;border-radius:20px;color:var(--text);text-decoration:none;border:1px solid transparent;background:linear-gradient(180deg,#35363d,#24252a) padding-box,linear-gradient(180deg,#80828b,#33343a 60%,#1b1c1f) border-box;box-shadow:0 6px 12px -4px rgba(0,0,0,.65);transition:filter .25s,transform .25s}
+.su-l>span{min-width:0}
+.su-l b{display:block;font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-.01em;overflow-wrap:break-word}
+.su-l small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--muted)}
+.su-l .arr{flex:none;width:18px;height:18px;color:var(--muted)}
+.su-l:focus-visible,.burger:focus-visible{outline:2px solid rgba(255,255,255,.55);outline-offset:2px}
+.su-nix{padding:14px 4px;font-size:16px;color:var(--muted-strong)}
+.su-nix a{display:inline-block;padding:10px 0;font-weight:600;color:var(--text);text-underline-offset:3px}
+.such{display:none;position:absolute;z-index:40;top:22px;right:max(16px,calc((100% - 1040px)/2));width:240px;height:44px;align-items:center;gap:10px;padding:0 16px;border:0;border-radius:22px;color:var(--muted-strong);font-size:15px;text-align:left;cursor:text;transition:filter .25s}
+.such svg{flex:none;width:19px;height:19px;color:var(--muted)}
+.such:focus-visible{outline:2px solid rgba(255,255,255,.55);outline-offset:2px}
+main [data-open]{scroll-margin-top:110px} /* Suchtreffer für ein Fenster: die Karte dahinter steht nicht direkt am oberen Rand */
+@media (min-width:640px){.sheet#sh-menu:has(.su:not([hidden])){height:min(660px,90%)}}
+@media (min-width:1212px){.such{display:flex}}
+@media (min-width:1212px) and (pointer:coarse){.such{display:none}}
+@media (hover:hover) and (pointer:fine){.su-l:hover{filter:brightness(.74)}.such:hover{filter:brightness(1.35)}}
+@media (hover:none){.su-l:active{filter:brightness(.74);transform:scale(.975)}}
