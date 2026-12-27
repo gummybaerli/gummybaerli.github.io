@@ -1230,3 +1230,20 @@ main [data-open]{scroll-margin-top:110px} /* Suchtreffer für ein Fenster: die K
 @media (min-width:1212px) and (pointer:coarse){.such{display:none}}
 @media (hover:hover) and (pointer:fine){.su-l:hover{filter:brightness(.74)}.such:hover{filter:brightness(1.35)}}
 @media (hover:none){.su-l:active{filter:brightness(.74);transform:scale(.975)}}
+
+/* Startbild: 2 Knöpfe ohne Social-Symbole, die Symbole stehen in der Karte Über mich (Sofia, 27.12.2026: „maximal 2 Ctas“, „als CTAs gibts zum
+   einen das Gratis material und zum anderen die angebote“, beide mit Unterzeile, „meine socials kannst du ja dann im über mich part einbauen“) */
+.hero .hc2{display:grid;gap:9px;width:max-content;max-width:100%;margin:16px auto 0}
+.hero .hc2 .btn{padding:11px 24px 11px 20px;gap:13px;justify-content:flex-start}
+.hero .hc2 .btn-o{padding:9.5px 22.5px 9.5px 18.5px}
+.hc2 .em{font-size:24px;line-height:1}
+.hc2 .zw{text-align:left;line-height:1.2}
+.hc2 .zw small{display:block;margin-top:2px;font-size:13px;font-weight:500}
+@media (max-width:799px){.tz-aff{gap:18px}.tz .aff-media{aspect-ratio:3/1}.tz .aff-media .aff-app{width:22%}} /* Deals ist die 1. Karte: „Rabattcodes“ soll schon vor dem Scrollen zu sehen sein */
+@media (min-width:800px){.hero .hc2{display:flex;width:auto;margin:26px 0 0}.hero .hc2 .btn{padding:11px 28px 11px 24px}.hero .hc2 .btn-o{padding:9.5px 26.5px 9.5px 22.5px}}
+@media (min-width:800px) and (max-width:1099px){.hero .hc2{display:grid}} /* iPad: nebeneinander ist kein Platz, also untereinander und beide gleich breit */
+.tz .social{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:-6px 0 14px}
+.tz .social button{width:auto;height:52px;padding:0;align-items:center;justify-content:center;border:1px solid transparent;border-radius:14px;background:linear-gradient(180deg,#35363d,#24252a) padding-box,linear-gradient(180deg,#80828b,#33343a 60%,#1b1c1f) border-box;box-shadow:0 6px 12px -4px rgba(0,0,0,.65)}
+.tz .social svg{width:24px;height:24px}
+@media (hover:hover) and (pointer:fine){.tz .social button:hover{transform:none;filter:brightness(.74)}}
+@media (hover:none){.tz .social button:active{filter:brightness(.74);transform:scale(.975)}}
