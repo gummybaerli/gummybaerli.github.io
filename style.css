@@ -962,7 +962,7 @@ button.erf-head{width:100%;background:linear-gradient(90deg,rgba(255,196,77,.13)
 .vf-liste dt{font-size:13px;color:var(--muted)}
 .vf-liste dd{margin:-8px 0 0;font-weight:600;overflow-wrap:anywhere}
 .vf-falle{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-/* Fragebogen und Kaufen-Knöpfe (15.12.2026) */
+/* Fragebogen und Kaufen-Knöpfe (15.12.2026). Innen nur 8px, damit „Kostenloses Gespräch buchen“ ab 390px in 1 Zeile passt, darunter 2 ausgeglichene Zeilen (27.12.2026) */
 .fb-rest,.fb-teil{display:grid;gap:12px}
 .fb [hidden]{display:none}
 .doc .kf .fb-h,.fb-h{margin:0 4px 8px;font-size:13.5px;line-height:1.45;color:var(--muted)}
@@ -973,7 +973,7 @@ button.erf-head{width:100%;background:linear-gradient(90deg,rgba(255,196,77,.13)
 .kf .fb-c input{flex:none;width:22px;height:22px;margin:1px 0 0;padding:0;accent-color:#ff4d5e;color-scheme:dark}
 .fb-c b{font-weight:700}
 .ang-buy{display:grid;gap:8px;margin:2px 0 10px}
-.ang-buy .btn{width:100%;margin:0;padding:13px 16px;font-size:15px;text-align:center;justify-content:center}
+.ang-buy .btn{width:100%;margin:0;padding:13px 8px;font-size:15px;text-align:center;justify-content:center;text-wrap:balance}
 .ang-buy small{font-size:12.5px;line-height:1.45;color:var(--muted)}
 .ang-buy small a{color:var(--muted-strong);text-decoration:underline;text-underline-offset:2px}
 .angebote .ang-n{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}

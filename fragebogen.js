@@ -13,6 +13,8 @@ f.addEventListener('submit',ev=>{ev.preventDefault();z('.kf-fail').hidden=true;
 const bad=[...f.querySelectorAll('input,textarea,select')].find(x=>!x.disabled&&x.name!=='webseite'&&((x.required&&!['radio','checkbox'].includes(x.type)&&!x.value.trim())||!x.checkValidity()));
 err.hidden=!bad;if(bad){err.textContent=meld(bad);bad.focus();return;}
 const k=z('button[type=submit]');k.disabled=true;
-fetch(f.action,{method:'POST',credentials:'omit',body:new URLSearchParams(new FormData(f))}).then(r=>r.json()).then(r=>{if(!r.ok)throw 0;
+// Videos noch nicht da: In der Mail steht dann, dass der Link nachkommt
+const d=new URLSearchParams(new FormData(f));if(d.has('videos')&&!d.get('videos').trim())d.set('videos','Kommt später per E-Mail');
+fetch(f.action,{method:'POST',credentials:'omit',body:d}).then(r=>r.json()).then(r=>{if(!r.ok)throw 0;
 z('.fb-rest').hidden=z('[data-wahl]').hidden=z('.kf-note').hidden=true;z('.kf-ok').hidden=false;z('.kf-ok').scrollIntoView({block:'center'});})
 .catch(()=>{k.disabled=false;z('.kf-fail').hidden=false;});});})();

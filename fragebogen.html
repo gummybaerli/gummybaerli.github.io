@@ -8,7 +8,8 @@
 <meta name="theme-color" content="#160a0d">
 <link rel="icon" type="image/png" sizes="32x32" href="logo-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=dc965aa085">
+<link rel="stylesheet" href="style.css?v=4df8a35646">
+<script>/*kurze-adresse*/if(/\.html$/.test(location.pathname))history.replaceState(history.state,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
 </head>
 <body>
 <div class="bg bg-kurz" aria-hidden="true"></div>
@@ -28,7 +29,7 @@
       <div class="kf-f"><label for="fb-mail">E-Mail-Adresse, mit der du bezahlt hast</label><input id="fb-mail" name="mail" type="email" inputmode="email" autocomplete="email" maxlength="200" required></div>
       <div class="kf-f"><label for="fb-alter">Wie alt bist du?</label><input id="fb-alter" name="alter" type="number" inputmode="numeric" min="10" max="99" required></div>
       <p class="fb-h" data-u18 hidden>Du bist unter 18, deshalb brauche ich die Zustimmung deiner Eltern, bevor ich anfange. Ich melde mich dazu per E-Mail bei dir.</p>
-      <div class="fb-teil" data-fuer="technik-1 technik-3" hidden><div class="kf-f"><label for="fb-videos">Link zu deinen Videos</label><p class="fb-h" id="fb-videos-h">Lade pro Übung 4 Videos hoch: von vorne, von der Seite, diagonal von vorne und diagonal von hinten. Das geht zum Beispiel mit Google Drive, iCloud oder Dropbox. Stell den Link so ein, dass ich die Videos ohne Anmeldung ansehen kann.</p><textarea id="fb-videos" name="videos" rows="3" maxlength="2000" aria-describedby="fb-videos-h" required></textarea></div><div class="kf-f"><label for="fb-gewicht">Gewicht und Wiederholungen in den Videos (freiwillig)</label><textarea id="fb-gewicht" name="gewicht" rows="2" maxlength="2000"></textarea></div><div class="kf-f"><label for="fb-achten">Worauf soll ich besonders achten? (freiwillig)</label><textarea id="fb-achten" name="achten" rows="3" maxlength="2000"></textarea></div></div>
+      <div class="fb-teil" data-fuer="technik-1 technik-3" hidden><div class="kf-f"><label for="fb-videos">Link zu deinen Videos (geht auch später)</label><p class="fb-h" id="fb-videos-h">Lade pro Übung 4 Videos hoch: von vorne, von der Seite, diagonal von vorne und diagonal von hinten. Das geht zum Beispiel mit Google Drive, iCloud oder Dropbox. Stell den Link so ein, dass ich die Videos ohne Anmeldung ansehen kann.</p><p class="fb-h" id="fb-videos-s">Du hast noch nicht gefilmt? Dann lass das Feld leer und schick mir den Link später als Antwort auf die E-Mail, die du gleich von mir bekommst.</p><textarea id="fb-videos" name="videos" rows="3" maxlength="2000" aria-describedby="fb-videos-h fb-videos-s"></textarea></div><div class="kf-f"><label for="fb-gewicht">Gewicht und Wiederholungen in den Videos (freiwillig)</label><textarea id="fb-gewicht" name="gewicht" rows="2" maxlength="2000"></textarea></div><div class="kf-f"><label for="fb-achten">Worauf soll ich besonders achten? (freiwillig)</label><textarea id="fb-achten" name="achten" rows="3" maxlength="2000"></textarea></div></div>
       <div class="fb-teil" data-fuer="plan coaching" hidden><div class="kf-f"><label for="fb-koerpergewicht">Körpergewicht</label><input id="fb-koerpergewicht" name="koerpergewicht" type="text" inputmode="decimal" maxlength="40" placeholder="zum Beispiel 60 kg" required></div><div class="kf-f"><label for="fb-erfahrung">Wie lange trainierst du schon?</label><input id="fb-erfahrung" name="erfahrung" type="text" maxlength="200" required></div></div>
       <div class="fb-teil" data-fuer="plan anpassung coaching" hidden><div class="kf-f"><label for="fb-kniebeuge">Bestwert Kniebeuge</label><input id="fb-kniebeuge" name="kniebeuge" type="text" inputmode="decimal" maxlength="40" placeholder="zum Beispiel 100 kg" required></div><div class="kf-f"><label for="fb-bankdruecken">Bestwert Bankdrücken</label><input id="fb-bankdruecken" name="bankdruecken" type="text" inputmode="decimal" maxlength="40" placeholder="zum Beispiel 100 kg" required></div><div class="kf-f"><label for="fb-kreuzheben">Bestwert Kreuzheben</label><input id="fb-kreuzheben" name="kreuzheben" type="text" inputmode="decimal" maxlength="40" placeholder="zum Beispiel 100 kg" required></div></div>
       <div class="fb-teil" data-fuer="plan coaching" hidden><div class="kf-f"><label for="fb-tage">Wie viele Tage pro Woche willst du trainieren?</label><input id="fb-tage" name="tage" type="text" maxlength="200" required></div><div class="kf-f"><label for="fb-zeit">Wie viel Zeit hast du pro Training?</label><input id="fb-zeit" name="zeit" type="text" maxlength="200" required></div><div class="kf-f"><label for="fb-gym">Welche Ausstattung hat dein Gym?</label><textarea id="fb-gym" name="gym" rows="2" maxlength="2000" required></textarea></div><div class="kf-f"><label for="fb-ziel">Was ist dein Ziel?</label><textarea id="fb-ziel" name="ziel" rows="3" maxlength="2000" required></textarea></div><div class="kf-f"><label for="fb-training">Wie trainierst du im Moment?</label><textarea id="fb-training" name="training" rows="3" maxlength="2000" required></textarea></div><div class="kf-f"><label for="fb-staerken">Was sind deine Stärken und Schwächen?</label><textarea id="fb-staerken" name="staerken" rows="3" maxlength="2000" required></textarea></div><div class="kf-f"><label for="fb-wettkampf">Geplante Wettkämpfe (freiwillig)</label><textarea id="fb-wettkampf" name="wettkampf" rows="2" maxlength="2000"></textarea></div><div class="kf-f"><label for="fb-alltag">Dein Job und dein Alltag (freiwillig)</label><textarea id="fb-alltag" name="alltag" rows="2" maxlength="2000"></textarea></div><div class="kf-f"><label for="fb-schlaf">Schlaf und Stress (freiwillig)</label><textarea id="fb-schlaf" name="schlaf" rows="2" maxlength="2000"></textarea></div></div>
@@ -45,19 +46,19 @@
       <p class="kf-err" role="alert" hidden></p>
       <p class="kf-fail" role="alert" hidden>Das hat nicht geklappt. Versuch es bitte noch einmal oder schreib mir eine E-Mail an <a href="mailto:sofia@gummybaerli.com">sofia@gummybaerli.com</a>.</p>
       <p class="kf-ok" role="status" hidden>Dein Fragebogen ist angekommen! Schau in dein Postfach, dort liegt gleich eine E-Mail von mir.</p>
-      <p class="kf-note">Was mit deinen Daten passiert, steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+      <p class="kf-note">Was mit deinen Daten passiert, steht in der <a href="datenschutz">Datenschutzerklärung</a>.</p>
     </form>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
     <a class="foot-brand" href="./"><img src="logo-64.png" alt="" width="32" height="32">gummybaerli</a>
-    <div class="legal"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div>
-    <details class="vtr"><summary>Vertrag widerrufen oder kündigen</summary><div><a href="widerruf.html">Vertrag widerrufen</a><a href="kuendigen.html">Vertrag kündigen</a></div></details>
+    <div class="legal"><a href="impressum">Impressum</a><a href="datenschutz">Datenschutz</a><a href="agb">AGB</a></div>
+    <details class="vtr"><summary>Vertrag widerrufen oder kündigen</summary><div><a href="widerruf">Vertrag widerrufen</a><a href="kuendigen">Vertrag kündigen</a></div></details>
     <div>© 2026 Sofía Fallend</div>
   </div>
 </footer>
 <script src="zurueck.js?v=02ef64d249"></script>
-<script src="fragebogen.js?v=b186e6bb7e"></script>
+<script src="fragebogen.js?v=b4adc9f037"></script>
 </body>
 </html>
