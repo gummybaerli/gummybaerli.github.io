@@ -962,7 +962,7 @@ button.erf-head{width:100%;background:linear-gradient(90deg,rgba(255,196,77,.13)
 .vf-liste dt{font-size:13px;color:var(--muted)}
 .vf-liste dd{margin:-8px 0 0;font-weight:600;overflow-wrap:anywhere}
 .vf-falle{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-/* Fragebogen und Kaufen-Knöpfe (15.12.2026). Innen nur 8px, damit „Kostenloses Gespräch buchen“ ab 390px in 1 Zeile passt, darunter 2 ausgeglichene Zeilen (27.12.2026) */
+/* Fragebogen und Kaufen-Knöpfe (15.12.2026). Innen nur 8px, damit „Kostenloses Gespräch buchen“ ab 390px in 1 Zeile passt, darunter 2 ausgeglichene Zeilen (27.12.2026). Viel Luft über und unter dem Knopf (Sofia, 27.12.2026: „mehr abstand über und unter dem cta“) */
 .fb-rest,.fb-teil{display:grid;gap:12px}
 .fb [hidden]{display:none}
 .doc .kf .fb-h,.fb-h{margin:0 4px 8px;font-size:13.5px;line-height:1.45;color:var(--muted)}
@@ -972,7 +972,7 @@ button.erf-head{width:100%;background:linear-gradient(90deg,rgba(255,196,77,.13)
 .fb-c{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:16px;border:1px solid var(--card-border);background:rgba(255,255,255,.05);font-size:14.5px;line-height:1.45;cursor:pointer}
 .kf .fb-c input{flex:none;width:22px;height:22px;margin:1px 0 0;padding:0;accent-color:#ff4d5e;color-scheme:dark}
 .fb-c b{font-weight:700}
-.ang-buy{display:grid;gap:8px;margin:2px 0 10px}
+.ang-buy{display:grid;gap:14px;margin:24px 0 26px}
 .ang-buy .btn{width:100%;margin:0;padding:13px 8px;font-size:15px;text-align:center;justify-content:center;text-wrap:balance}
 .ang-buy small{font-size:12.5px;line-height:1.45;color:var(--muted)}
 .ang-buy small a{color:var(--muted-strong);text-decoration:underline;text-underline-offset:2px}
@@ -988,9 +988,9 @@ button.erf-head{width:100%;background:linear-gradient(90deg,rgba(255,196,77,.13)
 .gn-body>.bg-card:first-child{margin-top:0}
 .bg-card .nl-text{margin-top:0}
 .gn-body .bg-card{max-width:none}
-.ang-body .bg-card{max-width:none;margin:4px 0 10px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;text-align:left}
+.ang-body .bg-card{max-width:none;margin:4px 0 26px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;text-align:left}
 .ang-body .bg-card .nl-text,.res .ang-body .bg-card .nl-text{font-size:14.5px;line-height:1.5;margin:0 0 12px}
-.ang-body .bg-card .nl-row{flex-direction:column}
+.ang-body .bg-card .nl-row{flex-direction:column;gap:14px}
 .bg-card .nl-note,.res .bg-card .nl-note{font-size:13px;line-height:1.45;margin:12px 0 0;color:var(--muted)}
 .bg-card .nl{display:block}
 .ang-body .bg-card p{font-weight:400}
