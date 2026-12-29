@@ -1250,3 +1250,30 @@ main [data-open]{scroll-margin-top:110px} /* Suchtreffer für ein Fenster: die K
 .res .tz-ende .btn{max-width:none;margin:0}
 .tz .social{gap:clamp(10px,5.4vw,22px);margin:0 0 -8px}
 @media (min-width:500px) and (max-width:799px),(min-width:912px){.tz-ende{display:flex;align-items:center;gap:22px}.res .tz-ende .btn{flex:1;width:auto}.tz .social{flex:none;gap:8px;margin:0 -8.5px 0 0}}
+/* Plananpassung im Trainingsplan zum Aufklappen (Sofia, 29.12.2026: „nimm variante 1“) */
+.ang-kl{margin:0 0 22px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04)}
+.ang-kl summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:50px;padding:10px 12px;font-size:15px;font-weight:600;color:var(--text);cursor:pointer;border-radius:13px;-webkit-tap-highlight-color:transparent}
+.ang-kl summary::-webkit-details-marker{display:none}
+.ang-kl summary:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:2px}
+.ang-kl .fchev{width:18px;height:18px;opacity:.7}
+.folder.open .ang-kl:not([open]) .fchev{transform:none}
+.ang-kl>div{padding:2px 12px 14px}
+.ang-kl .ang-buy{margin:14px 0 0}
+@media (hover:hover){.ang-kl summary:hover{background:rgba(255,255,255,.05)}}
+/* Karte mit Wettkampffoto oben auf „Zusammenarbeit“ (Sofia, 29.12.2026: „ja nimm variante 1“) */
+.wer{position:relative;display:block;max-width:640px;height:232px;margin:0 auto 26px;border-radius:22px;overflow:hidden;background:#121316;border:1px solid rgba(255,255,255,.16);color:var(--text);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:filter .25s,transform .25s}
+.wer img{position:absolute;right:0;top:0;width:56%;height:100%;object-fit:cover;object-position:50% 24%}
+.wer::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#121316 44%,rgba(18,19,22,.72) 58%,rgba(18,19,22,0) 82%)}
+.wer-t{position:absolute;z-index:1;left:20px;top:0;bottom:0;width:53%;display:flex;flex-direction:column;justify-content:center}
+.wer b{font-size:25px;line-height:1.15;letter-spacing:-.02em}
+.wer-z{margin-top:14px;font-size:14.5px;font-weight:600}
+.wer small{display:block;text-wrap:balance;margin-top:3px;font-size:13px;line-height:1.4;font-weight:400;color:var(--muted-strong)}
+.wer-m{margin-top:16px;font-size:14.5px;font-weight:600}
+.wer:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:3px}
+@media (min-width:600px){.wer{height:300px}.wer img{width:50%}.wer-t{left:32px;width:46%}.wer b{font-size:30px}.wer-z,.wer-m{font-size:16px}.wer small{font-size:14.5px}.wer::after{background:linear-gradient(90deg,#121316 50%,rgba(18,19,22,.6) 62%,rgba(18,19,22,0) 82%)}}
+@media (hover:hover){.wer:hover{filter:brightness(.74)}}
+@media (hover:none){.wer:active{filter:brightness(.74);transform:scale(.975)}}
+/* Technik-Analyse: für wen sie ist und wie sie abläuft (Sofia, 29.12.2026: „variante 1 passt“) */
+.ang-body .ang-lead{margin:0;font-size:14.5px;line-height:1.5;color:var(--muted-strong)}
+.ang-body .ang-h{margin:16px 0 7px;font-size:15px;font-weight:700;line-height:1.35;color:var(--text)}
+.ang-body .ang-spar{margin:14px 0 0;font-size:14.5px;font-weight:600;line-height:1.5;color:var(--text)}

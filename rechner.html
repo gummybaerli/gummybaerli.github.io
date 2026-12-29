@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Powerlifting-Rechner: Kraftwerte, DOTS &amp; IPF GL | gummybaerli</title>
+<meta name="description" content="Mit meinem Rechner siehst du, wie stark du bist, wie viele DOTS und IPF GL Points du hast und wie viel kg dir zur Staatsmeisterschaft fehlen.">
+<meta name="theme-color" content="#160a0d">
+<link rel="canonical" href="https://gummybaerli.com/rechner">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_AT">
+<meta property="og:title" content="Powerlifting-Rechner: Kraftwerte, DOTS &amp; IPF GL | gummybaerli">
+<meta property="og:description" content="Mit meinem Rechner siehst du, wie stark du bist, wie viele DOTS und IPF GL Points du hast und wie viel kg dir zur Staatsmeisterschaft fehlen.">
+<meta property="og:url" content="https://gummybaerli.com/rechner">
+<meta property="og:image" content="https://gummybaerli.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="logo-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="logo-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=33519a12f0">
+<script>{const h=document.documentElement;h.classList.add("js");if(location.hash.length>1&&performance.getEntriesByType("navigation")[0]?.type!=="back_forward"){h.classList.add("anker");setTimeout(()=>h.classList.remove("anker"),900)}}</script>
+<link rel="stylesheet" href="rechner.css?v=9efa296f68">
+<script src="rechner.js?v=9accc8b086" defer></script>
+<script>/*kurze-adresse*/if(/\.html$/.test(location.pathname))history.replaceState(history.state,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash)</script>
+</head>
+<body>
+<!-- Icons: Simple Icons (CC0), Lucide (ISC) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00C3FF"/><stop offset=".38" stop-color="#00E06E"/><stop offset=".68" stop-color="#FFC800"/><stop offset="1" stop-color="#FF3A44"/></linearGradient></defs></svg>
+<button class="burger" data-open="menu" aria-label="Menü und Suche öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H3"/><path d="M10 12H3"/><path d="M10 19H3"/><circle cx="17" cy="15" r="3"/><path d="m21 19-1.9-1.9"/></svg></button>
+<button class="such" type="button" data-open="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><span>Was suchst du?</span></button>
+<div class="bg bg-kurz" aria-hidden="true"></div>
+<div class="fx" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="doc-top sub-top"><a class="foot-brand" href="./"><img src="logo-64.png" alt="" width="32" height="32">gummybaerli</a></header>
+<main class="sub lp">
+  <div class="wrap">
+    <a class="back" href="gratis">← Zurück</a>
+    <h1 class="sub-h1">Wie stark bist du?</h1>
+<section class="lp-sec"><div class="reiter"><div class="rt-leiste" role="tablist" aria-label="Kraft-Rechner oder Punkte und Limits"><button type="button" role="tab" id="rt-kraft-rechner" aria-controls="kraft-rechner" aria-selected="true"><span>Kraft-Rechner</span></button><button type="button" role="tab" id="rt-punkte-limits" aria-controls="punkte-limits" aria-selected="false" tabindex="-1"><span>Punkte &amp; Limits</span></button></div><div class="rt-feld" role="tabpanel" id="kraft-rechner" aria-labelledby="rt-kraft-rechner"><div class="kr"><noscript>Der Rechner braucht JavaScript.</noscript></div></div><div class="rt-feld" role="tabpanel" id="punkte-limits" aria-labelledby="rt-punkte-limits" hidden></div></div></section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="foot-brand" href="./"><img src="logo-64.png" alt="" width="32" height="32">gummybaerli</a>
+    <div class="legal"><a href="impressum">Impressum</a><a href="datenschutz">Datenschutz</a><a href="agb">AGB</a></div>
+    <details class="vtr"><summary>Vertrag widerrufen oder kündigen</summary><div><a href="widerruf">Vertrag widerrufen</a><a href="kuendigen">Vertrag kündigen</a></div></details>
+    <div>© 2026 Sofía Fallend</div>
+  </div>
+</footer>
+
+<div class="layer">
+  <div class="backdrop"></div>
+  
+  <section class="sheet" id="sh-menu" role="dialog" aria-modal="true" aria-label="Menü und Suche">
+    <button class="x" aria-label="Schließen"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    <form class="su" role="search" hidden><div class="su-feld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input type="search" name="suche" placeholder="Was suchst du?" aria-label="Was suchst du?" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="80"><button class="su-x" type="button" aria-label="Suche leeren" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></form>
+    <div class="sheet-scroll"><div class="sheet-inner">
+      <p class="su-stand" role="status"></p>
+      <ul class="su-liste" hidden></ul>
+      <p class="su-nix" hidden>Dazu habe ich nichts gefunden. <a href="kontakt#formular">Schreib mir einfach</a>.</p>
+      <nav class="menu" aria-label="Seitenmenü"><a href="./">Startseite<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><a href="deals">Deals &amp; Support<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><a href="gratis">Gratis-Goldnuggets<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><a href="ueber-mich">Über mich<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><a href="zusammenarbeit">Zusammenarbeit<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><a href="kontakt">Kontakt<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></nav>
+    </div></div>
+  </section>
+</div>
+<script src="seite.js?v=b405d6dc21"></script>
+</body>
+</html>
