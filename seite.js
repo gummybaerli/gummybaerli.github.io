@@ -49,7 +49,7 @@ f.querySelector(':scope>.folder-body>.folder-close').addEventListener('click',()
 document.querySelectorAll('.book').forEach(w=>{const b=w.querySelector('.book-btn'),ld=w.querySelector('.book-load'),op=w.querySelector('.book-open'),fr=w.querySelector('.book-frame');
 b.addEventListener('click',()=>{if(!fr.firstChild){const f=document.createElement('iframe');f.src=w.dataset.src;f.title='Termin für ein kostenloses Gespräch buchen';fr.appendChild(f);}
 ld.hidden=true;op.hidden=false;w.classList.add('loaded');b.setAttribute('aria-expanded','true');});
-w.querySelector('.book-close').addEventListener('click',()=>{op.hidden=true;ld.hidden=false;w.classList.remove('loaded');b.setAttribute('aria-expanded','false');});});
+w.querySelector('.book-close').addEventListener('click',()=>{op.hidden=true;fr.textContent='';ld.hidden=false;w.classList.remove('loaded');b.setAttribute('aria-expanded','false');});});
 document.querySelectorAll('form.nl:not(.nl-steps)').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const c=f.closest('.nl-card'),i=f.querySelector('[name=mail]'),k=f.querySelector('button');
 const zeige=(sel,an)=>{c.querySelector(sel).hidden=!an;};zeige('.nl-fail',false);
 if(!i.value.trim()||!i.checkValidity()){zeige('.nl-err',true);i.focus();return;}zeige('.nl-err',false);k.disabled=true;
@@ -167,12 +167,14 @@ if(bad){z('.kf-err').hidden=false;bad.focus();return;}z('.kf-err').hidden=true;c
 fetch(f.action,{method:'POST',mode:'no-cors',credentials:'omit',body:new URLSearchParams(new FormData(f))})
 .then(()=>{f.querySelectorAll('.kf-f,.kf-note,button[type=submit]').forEach(x=>x.hidden=true);z('.kf-ok').hidden=false;})
 .catch(()=>{k.disabled=false;z('.kf-fail').hidden=false;});}));
-// Eingebettete Profile laden erst beim Öffnen des Fensters und werden beim Schließen entfernt
-document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{const s=document.getElementById('sh-'+b.dataset.open);if(!s)return;
-s.querySelectorAll('.emb[data-src]').forEach(w=>{if(w.firstChild)return;const f=document.createElement('iframe');f.src=w.dataset.src;f.title=w.dataset.title||'';
-f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');w.appendChild(f);});}));
-document.querySelectorAll('.sheet').forEach(s=>{if(!s.querySelector('.emb'))return;new MutationObserver(()=>{if(!s.classList.contains('on'))s.querySelectorAll('.emb').forEach(w=>{w.innerHTML='';});}).observe(s,{attributes:true,attributeFilter:['class']});});
-// Kalender lädt erst nach Antippen von „Termine anzeigen“ (Sofia, 14.12.2026), kein automatisches Laden mehr
+// Eingebettete Profile laden erst nach Antippen von „Profil hier anzeigen“ oder „Videos hier anzeigen“ (Einwilligung, Hinweis gleich wie beim Kalender, 01.01.2027)
+// und werden beim Schließen entfernt. Hinter dem Knopf steht bei YouTube das Vorschaubild des neuesten Videos aus der Liste im selben Fenster
+document.querySelectorAll('.emb[data-src]').forEach(w=>{const b=w.querySelector('.emb-btn'),n=w.nextElementSibling,vor=n.innerHTML,s=w.closest('.sheet');
+if(w.matches('.emb-yt')){const t=[...s.querySelectorAll('.sec-title')].find(x=>x.textContent.startsWith('Neueste')),im=t&&t.nextElementSibling.querySelector('img');if(im)w.style.setProperty('--bild','url("'+im.src+'")');}
+b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src=w.dataset.src;f.title=w.dataset.title;
+f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');b.hidden=true;w.classList.add('an');w.appendChild(f);n.textContent='Inhalt von '+w.dataset.quelle;f.focus({preventScroll:true});});
+new MutationObserver(()=>{const f=w.querySelector('iframe');if(!f||s.classList.contains('on'))return;f.remove();w.classList.remove('an');b.hidden=false;n.innerHTML=vor;}).observe(s,{attributes:true,attributeFilter:['class']});});
+// Kalender lädt erst nach Antippen von „Termine anzeigen“ (Sofia, 14.12.2026) und ist nach „Einklappen“ wieder weg, damit man die Einwilligung so einfach widerrufen kann, wie man sie gibt (Art. 7 Abs. 3 DSGVO, 01.01.2027)
 // E-Mail-Adressen: Antippen kopiert die Adresse (Sofia, 13.12.2026 abends)
 document.querySelectorAll('.mcard[data-mail]').forEach(b=>b.addEventListener('click',async()=>{const t=b.dataset.mail,l=b.querySelector('.lbl-t');let ok=false;
 try{await navigator.clipboard.writeText(t);ok=true;}catch(e){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';

@@ -15,7 +15,7 @@ function einordnen(r,last,z){r.last=last;r.z=z;r.stufe=r.ab.filter(k=>last>=k).l
 function werte(g,u,p,last){const r={schnitt:beiZ(g,u,p,0),ab:GRENZEN.map(z=>Math.ceil(beiZ(g,u,p,z)-1e-9))};
 return last?einordnen(r,last,(Math.log(last)-mitte(g,u,p))/MODELL[g][u][1]):r}
 // Total: dieselbe Lage z in allen 3 Übungen, bei der die Summe genau das Total ergibt. „passt“ = Gewicht je Übung an dieser Stelle
-function total(g,p,L){const T=IDS.reduce((s,u)=>s+L[u],0);let a=-9,b=9;for(let i=0;i<80;i++){const m=(a+b)/2;summe(g,p,m)<T?a=m:b=m}
+function total(g,p,L){const T=Math.round(IDS.reduce((s,u)=>s+L[u],0)*100)/100;let a=-60,b=60;for(let i=0;i<80;i++){const m=(a+b)/2;summe(g,p,m)<T?a=m:b=m}
 const r=einordnen({schnitt:summe(g,p,0),ab:GRENZEN.map(z=>Math.ceil(summe(g,p,z)-1e-9))},T,(a+b)/2);
 r.teile=IDS.map(u=>{const passt=beiZ(g,u,p,r.z),ab=L[u]/passt-1;return{u,last:L[u],passt,anteil:L[u]/T*100,ueblich:passt/T*100,lage:ab>=.05?1:ab<=-.05?-1:0,mehr:Math.max(2.5,Math.round((passt-L[u])/2.5)*2.5)}});return r}
 // Ganze Prozent, die zusammen 100 ergeben
@@ -73,7 +73,7 @@ if(!s.length&&!st.length)return'Deine 3 Übungen passen gut zusammen, keine fäl
 const stark=st.length?`${gross(und(st.map(t=>namen[t.u][0])))} bist du verhältnismäßig stark.`:'';
 return s.length?`Du könntest versuchen, ${und(s.map(t=>`${namen[t.u][0]} ${kg(t.mehr)}`))} rauszuholen. ${stark||'Der Rest passt gut zusammen.'}`:`${stark} Die anderen Übungen liegen nur knapp darunter.`}
 function aufteilung(r){const p=prozent(r.teile.map(t=>t.anteil)),n=prozent(r.teile.map(t=>t.ueblich)),W=['Luft nach oben','passt gut','verhältnismäßig stark'];
-return karte('So teilt sich dein Total auf','',r.teile.map((t,i)=>`<div class="kr-t"><div class="kr-top"><b>${UEBUNG[t.u]}</b><span>${kg(t.last)}</span></div><div class="kr-b"><i style="width:${t.anteil*2}%"></i><u style="left:${t.ueblich*2}%"></u></div><div class="kr-tz"><span><b>${p[i]}&nbsp;%</b>, üblich sind ${n[i]}&nbsp;%</span><em class="l${t.lage+1}">${W[t.lage+1]}</em></div></div>`).join('')
+return karte('So teilt sich dein Total auf','',r.teile.map((t,i)=>`<div class="kr-t"><div class="kr-top"><b>${UEBUNG[t.u]}</b><span>${kg(t.last)}</span></div><div class="kr-b"><i style="width:${t.anteil*2}%"></i><u style="left:${Math.min(100,t.ueblich*2)}%"></u></div><div class="kr-tz"><span><b>${p[i]}&nbsp;%</b>, üblich sind ${n[i]}&nbsp;%</span><em class="l${t.lage+1}">${W[t.lage+1]}</em></div></div>`).join('')
 +`<p class="kr-tipp">${tipp(r)}</p><p class="kr-klein">Der weiße Strich zeigt, was bei deinem Total üblich ist. Jeder Körper ist anders gebaut, also nimm das als groben Tipp.</p>`)}
 function punkte(g,art,aus,k,t){const z=x=>x.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}),zeile=(n,x,s)=>`<div class="kr-p"><div><b>${n}</b><small>${s}</small></div><strong>${z(x)}</strong></div>`,ip=gl(g,art,aus,k,t);
 return karte('Deine Punkte','',`<p class="kr-u">Mit Punkten kannst du dich mit Leuten vergleichen, die mehr oder weniger wiegen als du.</p>`+(ip?`<div class="kr-gl"><strong>${z(ip)}</strong><b>IPF GL Points</b><small>Die offizielle Formel vom Weltverband IPF. Rund 100 Punkte sind internationales Elite-Niveau.</small></div>`:'')
@@ -93,7 +93,9 @@ const frage=(n,t,inhalt,knopf)=>`<form class="kr-k kr-q" novalidate>${balken(n)}
 function geht(){const b=S.kg/(S.cm/100)**2;if(S.alter<16||S.alter>64||S.cm<150||S.cm>206||S.kg<46||S.kg>124)return'In der Studie waren Leute von 16 bis 64 Jahren, mit 150 bis 206 cm und 46 bis 124 kg. Außerhalb davon kann ich dich nicht fair vergleichen.';
 if(b<18.5||b>33)return'Bei deiner Kombination aus Größe und Gewicht wäre der Vergleich zu unsicher, darum zeige ich ihn dir nicht an.';return''}
 function ungenau(){const b=S.kg/(S.cm/100)**2,[a,c]=S.g=='F'?[48,87]:[63,108];return S.alter>=45||S.kg<a||S.kg>c||b>30}
-function ergebnis(){const alle=IDS.every(u=>S.L[u]),nein=geht(),T=IDS.reduce((s,u)=>s+(S.L[u]||0),0);let h='';
+// gerundet, sonst stünde bei 40 + 20,7 + 54,1 im 2. Reiter 114,80000000000001
+const meinTotal=()=>Math.round(IDS.reduce((s,u)=>s+(S.L[u]||0),0)*100)/100;
+function ergebnis(){const alle=IDS.every(u=>S.L[u]),nein=geht(),T=meinTotal();let h='';
 if(nein)h+=`<div class="kr-k"><p class="kr-u">${nein}${alle?' Deine Punkte und Limits siehst du trotzdem.':' Trag alle 3 Übungen ein, dann siehst du trotzdem deine Punkte und Limits.'}</p></div>`;
 else h+=`<p class="kr-wer">Du wirst mit ${wer(S.g)} in deinem Alter, mit deiner Größe und deinem Gewicht verglichen.${ungenau()?' Bei deinen Angaben kann der Vergleich ungenauer sein.':''}</p>`;
 if(alle&&!nein)h+=wahl('sicht',[['T','Total'],['E','Einzeln']],S.sicht);
@@ -105,8 +107,9 @@ return h+`<button type="button" class="btn btn-sec kr-neu" data-neu>Werte änder
 const fragen={1:()=>frage(1,'Bist du eine Frau oder ein Mann?',wahl('g',[['F','Frau'],['M','Mann']],S.g)),
 2:()=>frage(2,'Wie alt bist du?',eingabe('kr-alter','Alter',S.alter,'Jahre'),'Weiter'),
 3:()=>frage(3,'Wie groß und schwer bist du?',eingabe('kr-cm','Größe',S.cm,'cm')+eingabe('kr-kg','Gewicht',S.kg,'kg'),'Weiter'),
-4:()=>frage(4,'Wie viel hebst du?','<p class="kr-u">Trag das schwerste Gewicht ein, das du 1-mal geschafft hast. Was du nicht weißt, lässt du frei.</p>'+IDS.map(u=>eingabe('kr-'+u,UEBUNG[u],S.L[u],'kg')).join(''),'Ergebnis zeigen')};
-function hoch(){const o=feldKR.closest('.reiter').getBoundingClientRect().top;if(o<0||o>innerHeight*.6)scrollTo({top:scrollY+o-84,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+4:()=>frage(4,'Wie viel hebst du?','<p class="kr-u">Trag das schwerste Gewicht ein, das du <span class="kr-nw">1-mal</span> geschafft hast. Was du nicht weißt, lässt du frei.</p>'+IDS.map(u=>eingabe('kr-'+u,UEBUNG[u],S.L[u],'kg')).join(''),'Ergebnis zeigen')};
+// 110 = Platz für „Zurück“ und die Überschrift darunter, sonst deckt der Knopf sie am Handy zu
+function hoch(){const o=feldKR.closest('.reiter').getBoundingClientRect().top;if(o<110||o>innerHeight*.6)scrollTo({top:scrollY+o-110,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function zeichneKR(neu){feldKR.innerHTML='<div class="kr">'+(S.schritt>4?ergebnis():fragen[S.schritt]())+'</div>';if(neu){const h=feldKR.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}hoch()}}
 const GR={'kr-alter':[10,99,'Dein Alter'],'kr-cm':[120,230,'Deine Größe in cm'],'kr-kg':[30,250,'Dein Gewicht'],'kr-KB':[1,600,'Kniebeuge'],'kr-BD':[1,500,'Bankdrücken'],'kr-KH':[1,600,'Kreuzheben']};
 function pruefe(f){let ok=true;const e=f.querySelector('.kr-err');e.textContent='';for(const i of f.querySelectorAll('input')){const v=zahl(i.value),[a,b,n]=GR[i.id],frei=/KB|BD|KH/.test(i.id),gut=v==null?frei:v>=a&&v<=b;i.setAttribute('aria-invalid',!gut);
@@ -119,7 +122,7 @@ else if('zur'in b.dataset){S.schritt--;zeichneKR(true)}else if('neu'in b.dataset
 const waehle=(z,zeichne,feld)=>e=>{const n=e.target.dataset.sel;if(!n)return;if(n=='kl')z.kl=+e.target.value;else z.ak=e.target.value;zeichne();const s=feld.querySelector(`[data-sel=${n}]`);if(s)s.focus({preventScroll:true})};
 feldKR.addEventListener('change',waehle(S,()=>zeichneKR(),feldKR));
 /* 2. Reiter: gleich Punkte und Limits ausrechnen */
-function uebernehmen(){Q.g=S.g;Q.kg=S.kg;Q.kl=null;const T=IDS.reduce((s,u)=>s+(S.L[u]||0),0);if(IDS.every(u=>S.L[u])){Q.art='KDK';Q.aus='CL';Q.t=T}zeichnePL()}
+function uebernehmen(){Q.g=S.g;Q.kg=S.kg;Q.kl=null;const T=meinTotal();if(IDS.every(u=>S.L[u])){Q.art='KDK';Q.aus='CL';Q.t=T}zeichnePL()}
 const tn=()=>Q.art=='BD'?'Dein Bankdrücken':'Dein Total';
 function zeichnePL(){feldPL.innerHTML=`<div class="kr"><form class="kr-k kr-q" novalidate>${wahl('g',[['F','Frau'],['M','Mann']],Q.g)}${wahl('art',[['KDK','Kraftdreikampf'],['BD','Bankdrücken']],Q.art)}${wahl('aus',[['CL','Classic'],['EQ','Equipped']],Q.aus)}<p class="kr-klein kr-mit">Equipped heißt: mit Anzug, Bankdrückshirt oder Kniebandagen, die beim Heben helfen.</p><div class="kr-zwei">${eingabe('pl-kg','Dein Gewicht',Q.kg,'kg')}${eingabe('pl-t',tn(),Q.t,'kg')}</div><p class="kr-klein kr-mit" data-tot>${Q.art=='BD'?'Trag dein schwerstes Bankdrücken ein.':'Das Total ist die Summe aus deiner schwersten Kniebeuge, deinem schwersten Bankdrücken und deinem schwersten Kreuzheben.'}</p></form><div id="pl-erg"></div></div>`;ergPL()}
 function ergPL(){const o=D.getElementById('pl-erg'),a=Q.g&&Q.kg>=30&&Q.kg<=250&&Q.t>=1&&Q.t<=1500;o.innerHTML=a?limits(Q,Q.g,Q.art,Q.aus,Q.kg,Q.t)+punkte(Q.g,Q.art,Q.aus,Q.kg,Q.t):`<div class="kr-k"><p class="kr-u">${Q.kg!=null&&!(Q.kg>=30&&Q.kg<=250)?'Beim Gewicht geht eine Zahl von 30 bis 250.':Q.t!=null&&!(Q.t>=1&&Q.t<=1500)?`Bei ${Q.art=='BD'?'deinem Bankdrücken':'deinem Total'} geht eine Zahl von 1 bis 1500.`:'Füll oben alles aus, dann siehst du hier, wie viel dir bis zu den Limits fehlt und wie viele Punkte du hast.'}</p></div>`}

@@ -315,6 +315,7 @@ h2{font-size:clamp(28px,4.4vw,40px);font-weight:700;letter-spacing:-.025em;line-
 .sgal.ganz{grid-template-columns:var(--spalten)}
 .sgal.ganz button{aspect-ratio:var(--form)}
 .credit a{color:var(--muted-strong);text-decoration:underline;text-underline-offset:2px}
+.credit.wer-foto{max-width:640px;margin:-18px auto 24px;padding:0 6px;text-align:right;font-size:12px}
 .yt-card .yt-ava{border-radius:50%;object-fit:cover}
 .burger{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(18,8,12,.5);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .burger svg{width:22px;height:22px}
@@ -325,7 +326,7 @@ h2{font-size:clamp(28px,4.4vw,40px);font-weight:700;letter-spacing:-.025em;line-
 .book-load{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:30px 22px}
 .book-meta{font-size:17px;font-weight:600;margin:4px 0}
 .book-note{font-size:13px;color:var(--muted);margin:2px 0 0;max-width:300px}
-.book-note span{display:inline-block} /* passt nicht alles in 1 Zeile, rutscht nur der Link in die 2. */
+.book-note span{display:inline-block;text-wrap:balance} /* der Satz bricht gleichmäßig um, der Link steht darunter (01.01.2027) */
 @media (max-width:340px){.book .book-note{margin-left:-8px;margin-right:-8px}} /* sonst bricht der Satz am schmalsten Android um (2 Pixel zu wenig Platz) */
 .book.loaded{background:#fff;border:0}
 .book iframe{display:block;width:100%;height:1000px;border:0;background:#fff}
@@ -565,7 +566,16 @@ a.card{text-decoration:none;color:var(--text)}
 .emb-tt iframe{height:620px}
 .emb-yt{aspect-ratio:16/9;background:#000}
 .emb-yt iframe{height:100%}
-.emb-note{font-size:12px;color:var(--muted);text-align:center;margin:0 0 6px}
+.emb-note{font-size:13px;color:var(--muted);text-align:center;margin:0 0 6px}
+.emb-note span{display:inline-block;text-wrap:balance}
+.emb-note a{color:inherit}
+/* vor dem Antippen: Knopf statt Instagram oder YouTube, bei YouTube über dem Vorschaubild des neuesten Videos (01.01.2027) */
+.emb:not(.an){display:flex;align-items:center;justify-content:center;border:1px solid var(--card-border)}
+.emb-ig:not(.an){padding:36px 20px;background:var(--card)}
+.emb-yt:not(.an){position:relative;background:#17181b}
+.emb-yt:not(.an)::before{content:"";position:absolute;inset:-14px;background:var(--bild,none) center/cover;filter:blur(5px) brightness(.55)}
+.emb-yt .emb-btn{position:relative;background:#1c1d21;border-color:rgba(255,255,255,.22)}
+.emb-btn[hidden]{display:none}
 .yt-feat .yt-vid{margin:0 auto;max-width:760px}
 .yt-more{margin:16px auto 0;max-width:760px}
 .yt-all{margin:16px auto 0;max-width:360px;display:flex}
@@ -902,10 +912,10 @@ button.erf-head{width:100%;background:linear-gradient(90deg,rgba(255,196,77,.13)
 .angebote .ang-n{flex:1;min-width:0}
 .angebote .ang-p{margin-left:auto;flex:none;text-align:right;font-weight:800;font-size:17px;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
 .angebote .ang-p small{display:block;margin-top:3px;font-size:11.5px;font-weight:600;color:var(--muted)}
-.ang-hinweis{margin:-6px 0 16px;font-size:12.5px;color:var(--muted)}
+.ang-hinweis{margin:-6px 0 16px;font-size:12.5px;color:var(--muted);text-wrap:balance}
 .lp-sec .ang-hinweis{max-width:640px;margin:10px auto 0;text-align:center}
 @media (min-width:800px){.lp-sec .ang-hinweis{max-width:860px}}
-.res .res-body>p.ang-hinweis{margin:-6px 0 14px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.res .res-body>p.ang-hinweis{margin:-6px 0 14px;font-size:12.5px;line-height:1.4;color:var(--muted);text-wrap:balance}
 /* v21 Anrechnung der Technik-Analyse (Sofia, 14.12.2026: „ja schreib das mit dem anrechnen dazu“) */
 .ang-tipp{display:flex;gap:9px;align-items:flex-start;padding:11px 13px;border-radius:12px;background:rgba(255,255,255,.05);border:1px dashed rgba(255,77,94,.38);font-size:14px;line-height:1.45;color:var(--muted-strong)}
 .res .res-body>p.ang-tipp{margin:-4px 0 10px;font-size:14px;line-height:1.45}
